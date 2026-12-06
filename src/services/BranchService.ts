@@ -32,6 +32,8 @@ export interface BranchDTO {
   pickerEnv?: string
   /** Tienda de PayPhone de la sucursal: define en qué local cae el cobro. */
   payphone?: { storeId?: string }
+  /** Bodega de PCGerente que factura las ventas de este local: enlaza sus encuestas de satisfacción. */
+  pcgerente?: { idBodega: number | null }
   availability?: {
     isOpenNow: boolean
     timezone: string

@@ -17,6 +17,7 @@ export function useAdminNavigation() {
     // Historial con buscador y rango de fechas: el tablero de operación solo trae el mes en
     // curso, y la sucursal necesita ubicar pedidos anteriores (pagos, programados) por número.
     { label: 'Órdenes', path: '/admin/ordenes', icon: 'fa-solid fa-clipboard-list' },
+    { label: 'Resultados de encuestas', path: '/admin/encuestas', icon: 'fa-solid fa-star-half-stroke' },
     { label: 'Disponibilidad', path: '/admin/disponibilidad', icon: 'fa-solid fa-list-check' },
     { label: 'Chats del bot', path: '/admin/bot', icon: 'fa-brands fa-whatsapp' },
   ] : [
@@ -27,6 +28,7 @@ export function useAdminNavigation() {
     { label: 'Disponibilidad', path: '/admin/disponibilidad', icon: 'fa-solid fa-list-check' },
     { label: 'Rewards', path: '/admin/rewards', icon: 'fa-solid fa-gift' },
     { label: 'Clientes', path: '/admin/clientes', icon: 'fa-solid fa-user-group' },
+    { label: 'Resultados de encuestas', path: '/admin/encuestas', icon: 'fa-solid fa-star-half-stroke' },
     { label: 'Carritos', path: '/admin/carritos', icon: 'fa-solid fa-cart-arrow-down' },
     { label: 'Categorías', path: '/admin/categorias', icon: 'fa-solid fa-layer-group' },
     ...(isAdmin.value ? [{ label: 'Sucursales', path: '/admin/sucursales', icon: 'fa-solid fa-store' }] : []),

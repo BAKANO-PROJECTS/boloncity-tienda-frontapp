@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import ModalShell from '@/components/global/ModalShell.vue'
+import BaseSelect from '@/components/global/BaseSelect.vue'
 import BranchHoursEditor from '@/components/admin/BranchHoursEditor.vue'
+import SurveyService from '@/services/SurveyService'
+import type { BodegaPcgerente } from '@/types/survey'
 import type { BranchForm } from './types'
 const props = defineProps<{ open: boolean; editing: boolean; saving: boolean; form: BranchForm }>()
 const emit = defineEmits<{ close: []; submit: [] }>()
 const step = ref(3)
 const steps = [{ n: 1, label: 'Datos', icon: 'fa-store' }, { n: 2, label: 'Ubicación', icon: 'fa-location-dot' }, { n: 3, label: 'Operación', icon: 'fa-clock' }]
-watch(() => props.open, (open) => { if (open) step.value = 3 })
+const bodegas = ref<BodegaPcgerente[]>([])
+const bodegasError = ref('')
+// La opción vacía ("Sin enlazar") la pone BaseSelect a partir de su placeholder.
+const bodegaOptions = computed(() => bodegas.value.map((b) => ({ value: String(b.id), label: b.nombre.trim() })))
+/** Las bodegas salen de PCGerente: se piden al abrir, para que el combo siempre muestre las vigentes. */
+async function loadBodegas() {
+  bodegasError.value = ''
+  try { bodegas.value = (await SurveyService.bodegasPcgerente()).data } catch { bodegas.value = []; bodegasError.value = 'No pudimos traer las bodegas de PCGerente. Puedes guardar la sucursal igual y enlazarla más tarde.' }
+}
+watch(() => props.open, (open) => { if (open) { step.value = 3; void loadBodegas() } })
 function imageChange(event: Event) { const file = (event.target as HTMLInputElement).files?.[0] || null; props.form.imageFile = file; if (file) props.form.imagePreview = URL.createObjectURL(file) }
 </script>
 
@@ -50,6 +62,10 @@ function imageChange(event: Event) { const file = (event.target as HTMLInputElem
               </button>
               <label class="cui-field"><span>Store ID de PayPhone <em>necesario para cobrar con tarjeta</em></span><input v-model.trim="form.payphoneStoreId" placeholder="00000000-0000-0000-0000-000000000000" /><small>Sin este dato, el cobro cae en la tienda principal y no en este local.</small></label>
               <label class="cui-field"><span>Tiempo de cocina <em>minutos</em></span><input v-model.number="form.cookTimeMinutes" type="number" min="0" max="240" step="1" placeholder="0" /><small>Picker espera este tiempo antes de buscar motorizado. 0 = de inmediato.</small></label>
+              <div class="cui-field">
+                <BaseSelect :model-value="form.idBodegaPcgerente" @update:model-value="form.idBodegaPcgerente = String($event)" :options="bodegaOptions" label="Bodega en PCGerente" placeholder="Sin enlazar" searchable />
+                <small>{{ bodegasError || 'Las encuestas de las facturas de esta bodega aparecen bajo este local en Resultados de encuestas.' }}</small>
+              </div>
               <BranchHoursEditor v-model="form.openingHours" />
             </template>
           </div>
