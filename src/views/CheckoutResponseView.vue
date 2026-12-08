@@ -9,6 +9,7 @@ import { useCartStore } from '@/stores/cart'
 import { trackMetaPurchase } from '@/services/metaPixel'
 import StoreHeader from '@/components/store/StoreHeader.vue'
 import StoreFooter from '@/components/store/StoreFooter.vue'
+import { BOT_WHATSAPP_URL } from '@/utils/whatsappBot'
 
 const route = useRoute()
 const router = useRouter()
@@ -143,7 +144,11 @@ onMounted(async () => {
         </a>
 
         <div class="rpage__actions">
-          <button class="rpage__btn rpage__btn--primary" @click="router.push({ path: '/pedido', query: { order: order?.orderNumber, email: order?.customerEmail } })">
+          <!-- Pedido del bot: vuelve al chat con "pagado" ya escrito y el bot responde con el seguimiento. -->
+          <a v-if="order.source === 'whatsapp'" :href="`${BOT_WHATSAPP_URL}?text=pagado`" class="rpage__btn rpage__btn--primary">
+            <i class="fa-brands fa-whatsapp" /> Volver a WhatsApp
+          </a>
+          <button class="rpage__btn" :class="order.source === 'whatsapp' ? 'rpage__btn--outline' : 'rpage__btn--primary'" @click="router.push({ path: '/pedido', query: { order: order?.orderNumber, email: order?.customerEmail } })">
             <i class="fa-solid fa-magnifying-glass" /> Seguir mi pedido
           </button>
           <button class="rpage__btn rpage__btn--outline" @click="router.push('/catalogo')">
@@ -163,7 +168,15 @@ onMounted(async () => {
         </div>
 
         <div class="rpage__actions">
-          <button class="rpage__btn rpage__btn--primary" @click="router.push('/checkout')">
+          <template v-if="order?.source === 'whatsapp'">
+            <button class="rpage__btn rpage__btn--primary" @click="router.push({ path: `/pago/${order.orderNumber}`, query: { email: order.customerEmail } })">
+              <i class="fa-solid fa-arrow-left" /> Intentar el pago de nuevo
+            </button>
+            <a :href="BOT_WHATSAPP_URL" class="rpage__btn rpage__btn--outline">
+              <i class="fa-brands fa-whatsapp" /> Volver a WhatsApp
+            </a>
+          </template>
+          <button v-else class="rpage__btn rpage__btn--primary" @click="router.push('/checkout')">
             <i class="fa-solid fa-arrow-left" /> Intentar de nuevo
           </button>
         </div>
@@ -448,6 +461,7 @@ onMounted(async () => {
 
 .rpage__btn {
   align-items: center;
+  text-decoration: none;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
