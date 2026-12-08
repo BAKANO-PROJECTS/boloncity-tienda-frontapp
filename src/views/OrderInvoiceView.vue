@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import OrderService from '@/services/OrderService'
+import { BOT_WHATSAPP_URL } from '@/utils/whatsappBot'
 
 // Datos de factura de un pedido hecho por WhatsApp. La política de WhatsApp no deja pedir la cédula
 // por chat, así que el bot manda este link; el correo del pedido hace de llave (igual que /pago).
@@ -37,7 +38,10 @@ async function submit() {
       <h1 id="invoice-title">Datos de factura</h1>
       <p>Pedido <strong>{{ orderNumber }}</strong></p>
 
-      <p v-if="saved" class="invoice-card__ok" role="status">✅ Listo, guardamos tus datos. Tu factura sale con ellos.</p>
+      <template v-if="saved">
+        <p class="invoice-card__ok" role="status">✅ Listo, guardamos tus datos. Tu factura sale con ellos.</p>
+        <a :href="BOT_WHATSAPP_URL" class="invoice-card__back">Volver a WhatsApp</a>
+      </template>
 
       <form v-else-if="email" class="invoice-form" method="post" @submit.prevent="submit">
         <div class="field">
@@ -73,6 +77,7 @@ async function submit() {
 .invoice-card__brand { color: #235931; font-size: .75rem; font-weight: 800; letter-spacing: .16em; margin: 0; }
 .invoice-card__error { color: #b3261e; }
 .invoice-card__ok { color: #235931; font-weight: 700; }
+.invoice-card__back { align-items: center; background: #235931; border-radius: 999px; color: #fff; display: inline-flex; font-weight: 700; min-height: 48px; padding: .75rem 1.5rem; text-decoration: none; }
 .invoice-form { display: flex; flex-direction: column; gap: 1rem; margin-block-start: 1.5rem; text-align: start; }
 .field { display: flex; flex-direction: column; gap: .25rem; }
 .field label { font-weight: 700; }
