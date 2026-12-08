@@ -120,6 +120,11 @@ class OrderService extends APIBase {
     )
   }
 
+  /** Datos de factura del pedido (link del bot de WhatsApp: la cédula no se pide por chat). */
+  setBilling(orderNumber: string, data: { email: string; docNumber: string; name: string; address?: string }) {
+    return this.post<{ ok: boolean }>(`orders/${orderNumber}/billing`, data)
+  }
+
   getByNumber(orderNumber: string, email?: string) {
     const query = email ? `?email=${encodeURIComponent(email)}` : ''
     return this.get<OrderDTO>(`orders/${orderNumber}${query}`)

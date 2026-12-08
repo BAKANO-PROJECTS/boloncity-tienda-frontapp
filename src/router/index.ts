@@ -61,6 +61,26 @@ const routes: Array<RouteRecordRaw> = [
     meta: { title: 'Pago seguro | Boloncity' },
   },
   {
+    path: '/factura/:orderNumber',
+    name: 'OrderInvoice',
+    component: () => import('../views/OrderInvoiceView.vue'),
+    meta: { title: 'Datos de factura | Boloncity' },
+  },
+  {
+    path: '/privacidad',
+    name: 'Privacy',
+    component: () => import('../views/LegalView.vue'),
+    props: { doc: 'privacidad' },
+    meta: { title: 'Política de privacidad | Boloncity' },
+  },
+  {
+    path: '/terminos',
+    name: 'Terms',
+    component: () => import('../views/LegalView.vue'),
+    props: { doc: 'terminos' },
+    meta: { title: 'Términos y condiciones | Boloncity' },
+  },
+  {
     path: '/checkout/response',
     name: 'CheckoutResponse',
     component: () => import('../views/CheckoutResponseView.vue'),
