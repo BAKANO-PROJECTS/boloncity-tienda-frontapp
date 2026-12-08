@@ -8,6 +8,7 @@ import OrderService, { type OrderDTO } from '@/services/OrderService'
 import SettingsService from '@/services/SettingsService'
 import { useToast } from '@/composables/useToast'
 import { trackMetaEvent, trackMetaPurchase } from '@/services/metaPixel'
+import { payphoneAmounts as splitPayphoneAmounts } from '@/utils/payphoneAmounts'
 import { composePhone, isPhoneValid, phoneHint, phoneState, sanitizePhoneInput } from '@/utils/phone'
 
 export function useCheckout() {
@@ -608,21 +609,7 @@ export function useCheckout() {
   const payphoneAmounts = computed(() => {
     const current = order.value
     if (!current) return { amount: 0, amountWithTax: 0, amountWithoutTax: 0, tax: 0 }
-
-    const tax = current.tax || 0
-    if (!tax || ivaRate.value <= 0) {
-      return { amount: current.total, amountWithTax: 0, amountWithoutTax: current.total, tax: 0 }
-    }
-
-    // Base gravada que generó ese impuesto; el resto del total no paga IVA.
-    const taxedBase = Math.round(tax / (ivaRate.value / 100))
-    const untaxed = current.total - taxedBase - tax
-    return {
-      amount: current.total,
-      amountWithTax: taxedBase,
-      amountWithoutTax: Math.max(0, untaxed),
-      tax,
-    }
+    return splitPayphoneAmounts(current.total, current.tax || 0, ivaRate.value)
   })
 
   const payphoneToken = import.meta.env.VITE_PAYPHONE_TOKEN as string

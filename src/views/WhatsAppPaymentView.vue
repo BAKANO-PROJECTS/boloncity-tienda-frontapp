@@ -3,6 +3,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import PayPhoneBox from '@/components/checkout/PayPhoneBox.vue'
 import OrderService, { type OrderDTO } from '@/services/OrderService'
+import SettingsService from '@/services/SettingsService'
+import { payphoneAmounts } from '@/utils/payphoneAmounts'
 
 const route = useRoute()
 const order = ref<OrderDTO | null>(null)
@@ -12,6 +14,9 @@ const ready = ref(false)
 // ("Ya existe una transacción con el ClientTransactionId especificado"), y este link vive en el
 // chat de WhatsApp: se abre cuantas veces quiera. Por eso el backend emite uno fresco en cada carga.
 const clientTransactionId = ref('')
+const ivaRate = ref(15)
+void SettingsService.fetch().then((r) => { ivaRate.value = r.data.ivaRate ?? 15 }).catch(() => {})
+const amounts = computed(() => payphoneAmounts(order.value?.total || 0, order.value?.tax || 0, ivaRate.value))
 // Pedido de PRUEBAS del bot (payphone.mode === 'test'): se abre la cajita con la app de PRUEBAS de PayPhone,
 // que aprueba sin cobrar de verdad. Cualquier otro pedido usa siempre las credenciales de producción.
 const payphoneToken = computed(() => {
@@ -70,8 +75,10 @@ onMounted(async () => {
           :token="payphoneToken"
           :store-id="payphoneStoreId"
           :client-transaction-id="clientTransactionId"
-          :amount="order.total"
-          :amount-with-tax="order.total"
+          :amount="amounts.amount"
+          :amount-with-tax="amounts.amountWithTax"
+          :amount-without-tax="amounts.amountWithoutTax"
+          :tax="amounts.tax"
           :reference="`Pedido ${order.orderNumber}`"
           :email="order.customerEmail"
           :phone-number="order.customerPhone"
