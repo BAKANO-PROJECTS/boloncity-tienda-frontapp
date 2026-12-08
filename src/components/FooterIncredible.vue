@@ -67,8 +67,8 @@ onMounted(() => {
         </a>
       </p>
       <div class="footer-legal">
-        <a href="#" class="hover-target">Términos</a>
-        <a href="#" class="hover-target">Privacidad</a>
+        <RouterLink to="/terminos" class="hover-target">Términos</RouterLink>
+        <RouterLink to="/privacidad" class="hover-target">Privacidad</RouterLink>
       </div>
     </div>
   </footer>
