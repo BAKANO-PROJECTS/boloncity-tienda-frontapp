@@ -7,6 +7,7 @@ import OrderNoteModal from '@/components/admin/order-notes/OrderNoteModal.vue'
 import CancelOrderModal from '@/components/admin/CancelOrderModal.vue'
 import OrderSoundToggle from '@/components/admin/OrderSoundToggle.vue'
 import OrderSoundArmBanner from '@/components/admin/OrderSoundArmBanner.vue'
+import PageHead from '@/components/admin/catalog-ui/PageHead.vue'
 import { printOrderTicket } from '@/utils/printOrderTicket'
 import type { OrderDTO } from '@/services/OrderService'
 import { orderStatuses, type OrderStatus, useOrdersBoard } from '@/composables/useOrdersBoard'
@@ -47,13 +48,9 @@ onUnmounted(() => { window.removeEventListener('admin:branch-change', refresh); 
 <template>
   <AdminLayout>
     <main class="operation">
-      <header class="operation__head">
-        <div class="operation__title">
-          <p>{{ todayLabel }}</p>
-          <h1>Pedidos de tu local</h1>
-        </div>
-        <OrderSoundToggle />
-      </header>
+      <PageHead :eyebrow="todayLabel" title="Pedidos de tu local">
+        <template #actions><OrderSoundToggle /></template>
+      </PageHead>
 
       <section class="operation__pulse" aria-label="Resumen de ahora">
         <article class="is-attend" :class="{ 'is-hot': toAttend > 0 }">
@@ -106,17 +103,13 @@ onUnmounted(() => { window.removeEventListener('admin:branch-change', refresh); 
 <style scoped lang="scss">
 .operation { display: flex; flex-direction: column; gap: 0.9rem; padding: 0.25rem 0 1.5rem; }
 
-.operation__head { align-items: flex-end; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; }
-
-.operation__title {
-  p { color: var(--admin-muted); font-size: 0.78rem; font-weight: 700; margin: 0; }
-  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 0.15rem 0 0; }
-}
-
 .operation__pulse {
   display: flex;
   gap: 0.6rem;
+  // En el celular la fila se desliza de borde a borde (anula el padding de .admin-shell).
+  margin: 0 -0.75rem;
   overflow-x: auto;
+  padding: 0 0.75rem;
   scrollbar-width: none;
 
   &::-webkit-scrollbar { display: none; }
@@ -180,9 +173,8 @@ onUnmounted(() => { window.removeEventListener('admin:branch-change', refresh); 
 .operation__loading { align-items: center; color: var(--admin-muted); display: flex; gap: 0.6rem; justify-content: center; min-height: 260px; }
 .operation__loading i { color: var(--admin-accent); font-size: 1.4rem; }
 
-/* En el celular la fila se desliza de borde a borde. */
-@media (max-width: 640px) {
-  .operation__pulse { margin: 0 -0.75rem; padding: 0 0.75rem; }
+@media (min-width: 641px) {
+  .operation__pulse { margin: 0; padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
