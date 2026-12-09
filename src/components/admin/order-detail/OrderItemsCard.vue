@@ -93,7 +93,7 @@ function formatDollars(amount: number) {
 
 .items__name { flex: 1 1 auto; font-size: 0.88rem; line-height: 1.3; min-width: 0; }
 /* La masa la lee cocina: tiene que saltar a la vista. */
-.items__options { background: #fff4c2; border-radius: 6px; color: #5c4a00; display: inline-block; font-size: 0.78rem; font-weight: 800; margin-top: 0.2rem; padding: 0.1rem 0.45rem; }
+.items__options { background: var(--admin-yellow); border-radius: 6px; color: var(--admin-on-yellow); display: inline-block; font-size: 0.78rem; font-weight: 800; margin-top: 0.2rem; padding: 0.1rem 0.45rem; }
 .items__name .items__options { display: table; }
 .items__price { font-size: 0.88rem; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
 
