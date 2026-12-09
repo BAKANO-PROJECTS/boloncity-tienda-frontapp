@@ -118,7 +118,7 @@ onMounted(load)
     <main class="cui-page">
       <PageHead eyebrow="Catálogo" title="Categorías" description="Cómo se agrupa el menú. El orden de esta lista es el orden en la tienda." :facts="facts">
         <template #actions>
-          <button type="button" class="cui-btn cui-btn--ghost" @click="router.push('/admin/productos')"><i class="fa-solid fa-box-open" /> Ver productos</button>
+          <button type="button" class="cui-btn cui-btn--ghost" @click="router.push('/admin/productos')"><i class="fa-solid fa-box-open" aria-hidden="true" /> Ver productos</button>
         </template>
       </PageHead>
 
@@ -137,7 +137,7 @@ onMounted(load)
           </button>
           <footer class="cui-footer">
             <button type="button" class="cui-btn cui-btn--ghost" @click="resetForm">{{ editingId ? 'Cancelar' : 'Limpiar' }}</button>
-            <button type="submit" class="cui-btn cui-btn--primary"><i :class="editingId ? 'fa-solid fa-floppy-disk' : 'fa-solid fa-plus'" /> {{ editingId ? 'Guardar cambios' : 'Crear categoría' }}</button>
+            <button type="submit" class="cui-btn cui-btn--primary"><i :class="editingId ? 'fa-solid fa-floppy-disk' : 'fa-solid fa-plus'" aria-hidden="true" /> {{ editingId ? 'Guardar cambios' : 'Crear categoría' }}</button>
           </footer>
         </form>
 
@@ -162,10 +162,10 @@ onMounted(load)
                 <p>{{ category.productsCount || 0 }} {{ (category.productsCount || 0) === 1 ? 'producto' : 'productos' }}<template v-if="category.description"> · {{ category.description }}</template></p>
               </div>
               <div class="item__actions">
-                <button type="button" class="cui-icon-btn" :disabled="index === 0" :aria-label="`Subir ${category.name}`" title="Subir" @click="move(index, -1)"><i class="fa-solid fa-arrow-up" /></button>
-                <button type="button" class="cui-icon-btn" :disabled="index === categories.length - 1" :aria-label="`Bajar ${category.name}`" title="Bajar" @click="move(index, 1)"><i class="fa-solid fa-arrow-down" /></button>
-                <button type="button" class="cui-icon-btn" :aria-label="`Editar ${category.name}`" title="Editar" @click="startEdit(category)"><i class="fa-solid fa-pen" /></button>
-                <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${category.name}`" title="Eliminar" @click="remove(category._id)"><i class="fa-solid fa-trash" /></button>
+                <button type="button" class="cui-icon-btn" :disabled="index === 0" :aria-label="`Subir ${category.name}`" title="Subir" @click="move(index, -1)"><i class="fa-solid fa-arrow-up" aria-hidden="true" /></button>
+                <button type="button" class="cui-icon-btn" :disabled="index === categories.length - 1" :aria-label="`Bajar ${category.name}`" title="Bajar" @click="move(index, 1)"><i class="fa-solid fa-arrow-down" aria-hidden="true" /></button>
+                <button type="button" class="cui-icon-btn" :aria-label="`Editar ${category.name}`" title="Editar" @click="startEdit(category)"><i class="fa-solid fa-pen" aria-hidden="true" /></button>
+                <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${category.name}`" title="Eliminar" @click="remove(category._id)"><i class="fa-solid fa-trash" aria-hidden="true" /></button>
               </div>
             </li>
           </TransitionGroup>
