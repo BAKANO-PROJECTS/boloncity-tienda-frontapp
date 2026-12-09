@@ -74,23 +74,23 @@ function formatDate(value?: string) {
 <template>
   <article class="od-card refund-card">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--green"><i class="fa-solid" :class="isCard ? 'fa-credit-card' : 'fa-money-bill-wave'" /></span>
+      <span class="card-head__icon card-head__icon--green"><i class="fa-solid" :class="isCard ? 'fa-credit-card' : 'fa-money-bill-wave'" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Pago</p>
         <h2>{{ isCard ? 'Tarjeta vía PayPhone' : 'Efectivo' }}</h2>
       </div>
       <span class="refund-badge" :class="`refund-badge--${payState.key}`">
-        <i class="fa-solid" :class="payState.icon" />
+        <i class="fa-solid" :class="payState.icon" aria-hidden="true" />
         {{ payState.label }}
       </span>
     </div>
 
     <p v-if="payState.key === 'unpaid'" class="pay-warning">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       <span><strong>Este pedido NO está pagado.</strong> El cliente no completó el pago con tarjeta. No lo prepares ni lo entregues hasta que el pago se confirme.</span>
     </p>
     <p v-else-if="payState.key === 'cash'" class="pay-info">
-      <i class="fa-solid fa-money-bill-wave" />
+      <i class="fa-solid fa-money-bill-wave" aria-hidden="true" />
       <span>Se paga en <strong>efectivo al entregar</strong>. El motorizado cobra ${{ (order.total / 100).toFixed(2) }}.</span>
     </p>
 
@@ -106,33 +106,33 @@ function formatDate(value?: string) {
     </dl>
 
     <p v-if="refund?.status === 'refunded'" class="refund-note refund-note--ok">
-      <i class="fa-solid fa-circle-check" />
+      <i class="fa-solid fa-circle-check" aria-hidden="true" />
       Devuelto {{ formatDate(refund.refundedAt) }} por {{ refund.requestedByEmail || 'un administrador' }}<template v-if="refund.reason">: {{ refund.reason }}</template>
     </p>
 
     <p v-else-if="refund?.status === 'failed'" class="refund-note refund-note--bad">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       PayPhone rechazó el reverso: {{ refund.errorMessage || 'sin detalle' }}<template v-if="refund.errorCode"> (código {{ refund.errorCode }})</template>
     </p>
 
     <p v-if="cancelledButCharged" class="pay-warning">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       <span><strong>Pedido cancelado con el cobro vigente.</strong> Cancelar no anula el pago con tarjeta:
         para devolver el dinero usa el botón de devolución de esta tarjeta.</span>
     </p>
 
     <template v-if="isCard && isPaid && refund?.status !== 'refunded'">
       <p v-if="!canOperateRefund" class="refund-note refund-note--muted">
-        <i class="fa-solid fa-lock" /> Solo administración general puede devolver el pago de un pedido.
+        <i class="fa-solid fa-lock" aria-hidden="true" /> Solo administración general puede devolver el pago de un pedido.
       </p>
       <p v-else-if="!windowState.open" class="refund-note refund-note--muted">
-        <i class="fa-solid fa-clock" /> {{ windowState.reason }}
+        <i class="fa-solid fa-clock" aria-hidden="true" /> {{ windowState.reason }}
       </p>
 
       <div v-else-if="!confirming" class="refund-actions">
         <p class="refund-hint">El reverso es siempre por el total: PayPhone no admite devoluciones parciales.</p>
         <button type="button" class="refund-trigger" :disabled="!canRefund" @click="confirming = true">
-          <i class="fa-solid fa-rotate-left" /> DEVOLVER {{ formatCurrency(order.total) }}
+          <i class="fa-solid fa-rotate-left" aria-hidden="true" /> DEVOLVER {{ formatCurrency(order.total) }}
         </button>
       </div>
 
