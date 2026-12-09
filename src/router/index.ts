@@ -93,6 +93,13 @@ const routes: Array<RouteRecordRaw> = [
     meta: { title: 'Seguir pedido | Boloncity' },
   },
   {
+    // Link del correo de la factura electrónica: /encuesta/<id de la factura en PCGerente>?clave=<clave de acceso>.
+    path: '/encuesta/:idFactura',
+    name: 'Survey',
+    component: () => import('../views/SurveyView.vue'),
+    meta: { title: 'Califica tu pedido | Boloncity' },
+  },
+  {
     path: '/login',
     name: 'Login',
     component: () => import('../views/LoginView.vue'),
@@ -176,6 +183,12 @@ const routes: Array<RouteRecordRaw> = [
     name: 'AdminCustomers',
     component: () => import('../views/admin/AdminCustomers.vue'),
     meta: { title: 'Clientes | Boloncity', requiresAuth: true, requiresAdmin: true },
+  },
+  {
+    path: '/admin/encuestas',
+    name: 'AdminSurveys',
+    component: () => import('../views/admin/AdminSurveys.vue'),
+    meta: { title: 'Resultados de encuestas | Boloncity', requiresAuth: true, requiresAdmin: true },
   },
   {
     path: '/admin/ordenes',
