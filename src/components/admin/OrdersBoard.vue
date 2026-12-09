@@ -96,6 +96,8 @@ const tabs = computed(() => props.statuses.map((status) => ({ status, count: pro
   overflow-x: auto;
   padding: 0.25rem;
   position: sticky;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   top: 4.6rem;
   z-index: 5;
@@ -115,6 +117,7 @@ const tabs = computed(() => props.statuses.map((status) => ({ status, count: pro
     gap: 0.4rem;
     min-height: 44px;
     padding: 0.4rem 0.5rem 0.4rem 0.8rem;
+    scroll-snap-align: start;
     transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
     b {
