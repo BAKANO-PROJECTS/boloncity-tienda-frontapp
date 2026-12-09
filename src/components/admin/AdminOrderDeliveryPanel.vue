@@ -101,7 +101,7 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
     font-size: 0.78rem;
     font-weight: 800;
     gap: 0.4rem;
-    min-height: 38px;
+    min-height: 44px;
     padding: 0.4rem 0.9rem;
 
     &:disabled { cursor: wait; opacity: 0.6; }
@@ -149,7 +149,8 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
     font-size: 0.76rem;
     font-weight: 800;
     gap: 0.35rem;
-    padding: 0.45rem 0.8rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
     text-decoration: none;
   }
 }
