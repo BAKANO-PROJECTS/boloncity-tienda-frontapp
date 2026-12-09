@@ -43,7 +43,7 @@ onMounted(load)
       <main class="cui-page">
         <PageHead eyebrow="Operación" title="Sucursales" description="Locales, horarios y su conexión con Picker y PayPhone." :facts="facts">
           <template #actions>
-            <button type="button" class="cui-btn cui-btn--primary" @click="create"><i class="fa-solid fa-plus" /> Nueva sucursal</button>
+            <button type="button" class="cui-btn cui-btn--primary" @click="create"><i class="fa-solid fa-plus" aria-hidden="true" /> Nueva sucursal</button>
           </template>
         </PageHead>
         <BranchesList :branches="branches" :loading="loading" @create="create" @edit="edit" @remove="remove" @picker="picker" />
