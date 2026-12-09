@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import type { OrderDTO } from '@/services/OrderService'
 import { absoluteTime, relativeTime, statusIcon, statusLabel } from './orderStory'
+import OrderHeroCustomer from './OrderHeroCustomer.vue'
+import OrderHeroProgress from './OrderHeroProgress.vue'
 
 const props = defineProps<{
   order: OrderDTO
@@ -16,44 +18,6 @@ const emit = defineEmits<{
 
 // El backend sí manda `source` (web | whatsapp); el tipo compartido todavía no lo declara.
 const source = computed(() => props.order.source || 'web')
-
-// El ciclo real del pedido. Un retiro en local no pasa por «En entrega».
-const isPickup = computed(() => props.order.deliveryType === 'pickup')
-const steps = computed(() => isPickup.value
-  ? [
-      { key: 'pending', label: 'Recibido' },
-      { key: 'paid', label: 'Pagado' },
-      { key: 'preparing', label: 'En cocina' },
-      { key: 'awaiting_pickup', label: 'Listo' },
-      { key: 'delivered', label: 'Retirado' },
-    ]
-  : [
-      { key: 'pending', label: 'Recibido' },
-      { key: 'paid', label: 'Pagado' },
-      { key: 'preparing', label: 'En cocina' },
-      { key: 'awaiting_pickup', label: 'Por recoger' },
-      { key: 'ready', label: 'En camino' },
-      { key: 'delivered', label: 'Entregado' },
-    ])
-
-const isCancelled = computed(() => props.order.status === 'cancelled')
-const currentIndex = computed(() => steps.value.findIndex((step) => step.key === props.order.status))
-
-// Quién canceló: primero el registro directo; si es un pedido viejo, se rescata de la auditoría.
-const cancelledBy = computed(() => {
-  if (props.order.cancellation?.byEmail) return props.order.cancellation
-  const entry = [...(props.order.audit || [])].reverse().find((item) => item.toValue === 'cancelled')
-  if (!entry) return null
-  return { byEmail: entry.performedByEmail || 'system', reason: entry.details || '', at: entry.timestamp }
-})
-// Cancelar no reversa el cobro: hay que avisarlo aquí, arriba, no solo en el panel de pago.
-const cardStillCharged = computed(() => Boolean(
-  props.order.paymentMethod === 'card'
-  && props.order.payphone?.transactionId
-  && props.order.payphone?.refund?.status !== 'refunded'))
-
-const phoneDigits = computed(() => (props.order.customerPhone || '').replace(/\D/g, ''))
-const whatsappLink = computed(() => (phoneDigits.value.length >= 9 ? `https://wa.me/${phoneDigits.value}` : ''))
 </script>
 
 <template>
@@ -83,48 +47,8 @@ const whatsappLink = computed(() => (phoneDigits.value.length >= 9 ? `https://wa
       </div>
     </div>
 
-    <div class="hero__customer">
-      <span class="hero__avatar" aria-hidden="true">{{ (order.customerName || order.customerEmail || '?').trim().slice(0, 1).toUpperCase() }}</span>
-      <div class="hero__who">
-        <strong>{{ order.customerName || 'Cliente sin nombre' }}</strong>
-        <small>{{ order.customerEmail }}<template v-if="order.customerPhone"> · {{ order.customerPhone }}</template></small>
-      </div>
-      <div class="hero__contact">
-        <a v-if="whatsappLink" :href="whatsappLink" target="_blank" rel="noopener" class="hero__chip hero__chip--wa" aria-label="Escribir por WhatsApp">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true" /><span>WhatsApp</span>
-        </a>
-        <a v-if="order.customerPhone" :href="`tel:${order.customerPhone}`" class="hero__chip" aria-label="Llamar al cliente">
-          <i class="fa-solid fa-phone" aria-hidden="true" /><span>Llamar</span>
-        </a>
-        <a v-if="order.customerEmail" :href="`mailto:${order.customerEmail}`" class="hero__chip" aria-label="Escribir un correo">
-          <i class="fa-solid fa-envelope" aria-hidden="true" /><span>Correo</span>
-        </a>
-      </div>
-    </div>
-
-    <div v-if="isCancelled" class="hero__cancelled" role="note">
-      <p>
-        <i class="fa-solid fa-ban" aria-hidden="true" />
-        <span v-if="cancelledBy">Cancelado por <b>{{ cancelledBy.byEmail }}</b><template v-if="cancelledBy.at"> · {{ absoluteTime(cancelledBy.at) }}</template></span>
-        <span v-else>Este pedido fue cancelado. Mira la historia para ver quién y por qué.</span>
-      </p>
-      <p v-if="cancelledBy?.reason" class="hero__cancelled-reason"><b>Motivo:</b> {{ cancelledBy.reason }}</p>
-      <p v-if="cardStillCharged" class="hero__cancelled-refund">
-        <i class="fa-solid fa-credit-card" aria-hidden="true" />
-        <span>El cobro con tarjeta <b>sigue vigente</b>: cancelar no lo anula. Para devolver el dinero usa <b>Devolver</b> en la tarjeta de Pago.</span>
-      </p>
-    </div>
-    <ol v-else class="hero__steps" aria-label="Avance del pedido">
-      <li
-        v-for="(step, index) in steps"
-        :key="step.key"
-        :class="{ done: index < currentIndex, current: index === currentIndex }"
-        :aria-current="index === currentIndex ? 'step' : undefined"
-      >
-        <span class="hero__bar" aria-hidden="true" />
-        <small>{{ step.label }}</small>
-      </li>
-    </ol>
+    <OrderHeroCustomer :order="order" />
+    <OrderHeroProgress :order="order" />
   </header>
 </template>
 
@@ -221,127 +145,6 @@ const whatsappLink = computed(() => (phoneDigits.value.length >= 9 ? `https://wa
   &:hover:not(:disabled) { background: var(--admin-yellow); filter: brightness(1.05); }
 }
 
-.hero__customer {
-  align-items: center;
-  background: var(--admin-surface-2);
-  border: 1px solid var(--admin-line);
-  border-radius: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 0.75rem;
-}
-
-.hero__avatar {
-  align-items: center;
-  background: var(--admin-accent);
-  border-radius: 50%;
-  color: var(--admin-on-accent);
-  display: flex;
-  flex: 0 0 40px;
-  font-weight: 800;
-  height: 40px;
-  justify-content: center;
-}
-
-.hero__who {
-  display: flex;
-  flex: 1 1 180px;
-  flex-direction: column;
-  min-width: 0;
-
-  strong { font-size: 0.95rem; }
-  small { color: var(--admin-muted); font-size: 0.78rem; overflow-wrap: anywhere; }
-}
-
-.hero__contact { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-.hero__chip {
-  align-items: center;
-  background: var(--admin-surface);
-  border: 1px solid var(--admin-line-strong);
-  border-radius: 999px;
-  color: var(--admin-text);
-  display: inline-flex;
-  font-size: 0.76rem;
-  font-weight: 800;
-  gap: 0.4rem;
-  min-height: 36px;
-  padding: 0.35rem 0.75rem;
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
-
-  &:hover { background: var(--admin-hover); }
-  &:focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
-}
-
-.hero__chip--wa { background: var(--admin-success-soft); border-color: transparent; color: var(--admin-success); }
-
-.hero__cancelled {
-  background: var(--admin-danger-soft);
-  border-radius: 14px;
-  color: var(--admin-danger);
-  display: flex;
-  flex-direction: column;
-  font-size: 0.86rem;
-  gap: 0.35rem;
-  padding: 0.75rem 0.9rem;
-
-  p { margin: 0; }
-  > p:first-child { align-items: center; display: flex; font-weight: 700; gap: 0.5rem; }
-}
-
-.hero__cancelled-reason { color: var(--admin-text); line-height: 1.45; }
-
-.hero__cancelled-refund {
-  align-items: flex-start;
-  background: var(--admin-warning-soft);
-  border-radius: 10px;
-  color: var(--admin-warning);
-  display: flex;
-  gap: 0.45rem;
-  line-height: 1.45;
-  padding: 0.5rem 0.65rem;
-}
-
-// Riel de avance: barras que se llenan hasta el paso actual.
-.hero__steps {
-  display: flex;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-
-  li {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: 0.4rem;
-    min-width: 0;
-  }
-
-  small {
-    color: var(--admin-subtle);
-    font-size: 0.68rem;
-    font-weight: 700;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .done small { color: var(--admin-muted); }
-  .current small { color: var(--admin-text); font-weight: 800; }
-}
-
-.hero__bar {
-  background: var(--admin-line-strong);
-  border-radius: 999px;
-  height: 6px;
-
-  .done & { background: var(--admin-accent); }
-  .current & { background: var(--admin-yellow); box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-yellow) 30%, transparent); }
-}
-
 @media (min-width: 900px) {
   .hero { padding: 1.4rem 1.5rem; }
   .hero__main { align-items: flex-start; flex-direction: row; justify-content: space-between; }
@@ -350,6 +153,6 @@ const whatsappLink = computed(() => (phoneDigits.value.length >= 9 ? `https://wa
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__btn, .hero__chip { transition: none; }
+  .hero__btn { transition: none; }
 }
 </style>
