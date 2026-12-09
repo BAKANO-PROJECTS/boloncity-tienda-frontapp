@@ -73,7 +73,7 @@ const {
             <div class="block__apply">
               <p>Guardar cambia el IVA de los productos <strong>nuevos</strong>. Para los que ya existen:</p>
               <button type="button" class="cui-btn cui-btn--ghost" :disabled="loading || applying" @click="applyIva">
-                <i class="fa-solid fa-wand-magic-sparkles" /> {{ applying ? 'Aplicando…' : `Aplicar ${ivaRate}% a todo el catálogo` }}
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> {{ applying ? 'Aplicando…' : `Aplicar ${ivaRate}% a todo el catálogo` }}
               </button>
             </div>
           </div>
@@ -93,7 +93,7 @@ const {
             <span><i class="fa-solid fa-circle-exclamation" aria-hidden="true" /> Tienes cambios sin guardar</span>
             <div>
               <button type="button" class="cui-btn cui-btn--ghost" :disabled="saving" @click="discard">Descartar</button>
-              <button type="button" class="cui-btn cui-btn--primary" :disabled="saving" @click="save"><i class="fa-solid fa-floppy-disk" /> {{ saving ? 'Guardando…' : 'Guardar cambios' }}</button>
+              <button type="button" class="cui-btn cui-btn--primary" :disabled="saving" @click="save"><i class="fa-solid fa-floppy-disk" aria-hidden="true" /> {{ saving ? 'Guardando…' : 'Guardar cambios' }}</button>
             </div>
           </div>
         </Transition>
