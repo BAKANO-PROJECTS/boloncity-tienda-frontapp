@@ -39,7 +39,7 @@ const groups = computed(() => {
 <template>
   <article class="od-card story">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-timeline" /></span>
+      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-timeline" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Qué pasó</p>
         <h2>Historia del pedido</h2>
@@ -49,13 +49,13 @@ const groups = computed(() => {
       </span>
     </div>
 
-    <p v-if="!story.length" class="od-note od-note--muted"><i class="fa-solid fa-circle-info" /> Este pedido no tiene movimientos registrados.</p>
+    <p v-if="!story.length" class="od-note od-note--muted"><i class="fa-solid fa-circle-info" aria-hidden="true" /> Este pedido no tiene movimientos registrados.</p>
 
     <div v-for="group in groups" :key="group.day" class="story__day">
       <p v-if="groups.length > 1" class="story__day-label">{{ group.day }}</p>
       <ol class="story__list">
         <li v-for="event in group.events" :key="event.key" class="story__item" :data-tone="event.tone">
-          <span class="story__dot" aria-hidden="true"><i :class="['fa-solid', event.icon]" /></span>
+          <span class="story__dot" aria-hidden="true"><i :class="['fa-solid', event.icon]" aria-hidden="true" /></span>
           <div class="story__body">
             <div class="story__top">
               <strong>{{ event.title }}</strong>
