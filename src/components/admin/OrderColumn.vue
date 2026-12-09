@@ -42,7 +42,7 @@ function emitAdvance(order: OrderDTO, status: OrderStatus) {
 <template>
   <section class="column" :class="`is-${status}`" :aria-label="`${orderStatusLabels[status]}: ${orders.length}`">
     <header class="column__header">
-      <span class="column__icon" aria-hidden="true"><i :class="['fa-solid', orderStatusIcons[status]]" /></span>
+      <span class="column__icon" aria-hidden="true"><i :class="['fa-solid', orderStatusIcons[status]]" aria-hidden="true" /></span>
       <span class="column__title">
         <strong>{{ orderStatusLabels[status] }}</strong>
         <small>{{ orderStatusDescriptions[status] }}</small>
