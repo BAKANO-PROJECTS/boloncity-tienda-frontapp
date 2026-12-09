@@ -33,9 +33,10 @@
   .base-select .base-select__check { color: var(--admin-accent); }
   .base-select .base-select__empty { color: var(--admin-muted); }
 
-  .date-picker .date-picker__trigger { background: var(--admin-input-bg); border-color: var(--admin-line-strong); }
+  .date-picker .date-picker__trigger { background: var(--admin-input-bg); border-color: var(--admin-line-strong); min-height: 44px; }
   .date-picker .date-picker__panel { background: var(--admin-surface); border-color: var(--admin-line); box-shadow: var(--admin-shadow-lg); }
-  .date-picker .date-picker__head button { background: var(--admin-accent-soft); color: var(--admin-accent); }
+  .date-picker .date-picker__head button { background: var(--admin-accent-soft); color: var(--admin-accent); height: 44px; width: 44px; }
+  .date-picker .date-picker__days button { height: 44px; }
   .date-picker .date-picker__weekdays span { color: var(--admin-subtle); }
   .date-picker .date-picker__days button { color: var(--admin-text); }
   .date-picker .date-picker__days button:hover { background: var(--admin-hover); }
