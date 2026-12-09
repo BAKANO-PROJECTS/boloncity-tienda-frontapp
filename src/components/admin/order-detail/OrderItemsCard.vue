@@ -21,7 +21,7 @@ function formatDollars(amount: number) {
 <template>
   <article class="od-card items">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-basket-shopping" /></span>
+      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-basket-shopping" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Qué pidió</p>
         <h2>Productos</h2>
@@ -33,7 +33,7 @@ function formatDollars(amount: number) {
       <li v-for="(item, index) in order.items || []" :key="`${item.name}-${index}`" class="items__row">
         <span class="items__qty">{{ item.quantity }}×</span>
         <img v-if="item.image" :src="item.image" :alt="displayProductName(item.name)" loading="lazy" />
-        <span v-else class="items__ph" aria-hidden="true"><i class="fa-solid fa-utensils" /></span>
+        <span v-else class="items__ph" aria-hidden="true"><i class="fa-solid fa-utensils" aria-hidden="true" /></span>
         <strong class="items__name">{{ displayProductName(item.name) }}<span v-if="item.options?.length" class="items__options">{{ describeOptions(item.options) }}</span></strong>
         <span class="items__price">{{ formatDollars(item.price * item.quantity) }}</span>
       </li>
@@ -93,7 +93,7 @@ function formatDollars(amount: number) {
 
 .items__name { flex: 1 1 auto; font-size: 0.88rem; line-height: 1.3; min-width: 0; }
 /* La masa la lee cocina: tiene que saltar a la vista. */
-.items__options { background: #fff4c2; border-radius: 6px; color: #5c4a00; display: inline-block; font-size: 0.78rem; font-weight: 800; margin-top: 0.2rem; padding: 0.1rem 0.45rem; }
+.items__options { background: var(--admin-yellow); border-radius: 6px; color: var(--admin-on-yellow); display: inline-block; font-size: 0.78rem; font-weight: 800; margin-top: 0.2rem; padding: 0.1rem 0.45rem; }
 .items__name .items__options { display: table; }
 .items__price { font-size: 0.88rem; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
 

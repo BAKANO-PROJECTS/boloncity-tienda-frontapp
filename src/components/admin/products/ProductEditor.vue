@@ -63,8 +63,8 @@ onBeforeUnmount(() => { stepHeight.value = null })
           </p>
         </div>
         <div class="preview__upload">
-          <label class="cui-btn cui-btn--ghost"><input type="file" accept="image/*" @change="fileChange" /><i class="fa-solid fa-upload" /> {{ form.imagePreview ? 'Cambiar foto' : 'Subir foto' }}</label>
-          <button v-if="form.imagePreview" class="cui-icon-btn is-danger" type="button" aria-label="Quitar foto" title="Quitar foto" @click="clearImage"><i class="fa-solid fa-trash" /></button>
+          <label class="cui-btn cui-btn--ghost"><input type="file" accept="image/*" @change="fileChange" /><i class="fa-solid fa-upload" aria-hidden="true" /> {{ form.imagePreview ? 'Cambiar foto' : 'Subir foto' }}</label>
+          <button v-if="form.imagePreview" class="cui-icon-btn is-danger" type="button" aria-label="Quitar foto" title="Quitar foto" @click="clearImage"><i class="fa-solid fa-trash" aria-hidden="true" /></button>
         </div>
       </aside>
 
@@ -98,9 +98,9 @@ onBeforeUnmount(() => { stepHeight.value = null })
                     <label class="cui-field cui-half"><span>Nombre</span><input v-model="group.name" placeholder="Ej. Masa" /></label>
                     <label class="cui-field cui-half"><span>Opciones (separadas por coma)</span><input v-model="group.choicesText" placeholder="Ej. Pintón, Verde" /></label>
                     <label class="option-groups__required"><input v-model="group.required" type="checkbox" /> Obligatorio</label>
-                    <button type="button" class="cui-btn cui-btn--ghost" @click="removeOptionGroup(index)"><i class="fa-solid fa-trash-can" /> Quitar</button>
+                    <button type="button" class="cui-btn cui-btn--ghost" @click="removeOptionGroup(index)"><i class="fa-solid fa-trash-can" aria-hidden="true" /> Quitar</button>
                   </div>
-                  <button type="button" class="cui-btn" @click="addOptionGroup"><i class="fa-solid fa-plus" /> Agregar opción</button>
+                  <button type="button" class="cui-btn" @click="addOptionGroup"><i class="fa-solid fa-plus" aria-hidden="true" /> Agregar opción</button>
                   <small>El cliente la elige antes de agregar al carrito y sale en el pedido y en la comanda.</small>
                 </div>
               </template>
@@ -139,9 +139,9 @@ onBeforeUnmount(() => { stepHeight.value = null })
 
         <footer class="cui-footer form__footer">
           <button class="cui-btn cui-btn--ghost" type="button" @click="emit('close')">Cancelar</button>
-          <button v-if="step > 1" class="cui-btn" type="button" @click="step--"><i class="fa-solid fa-arrow-left" /> Atrás</button>
-          <button v-if="step < 3" class="cui-btn cui-btn--primary" type="button" @click="step++">Siguiente <i class="fa-solid fa-arrow-right" /></button>
-          <button v-else class="cui-btn cui-btn--primary" type="submit" :disabled="saving"><i class="fa-solid fa-floppy-disk" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear producto' }}</button>
+          <button v-if="step > 1" class="cui-btn" type="button" @click="step--"><i class="fa-solid fa-arrow-left" aria-hidden="true" /> Atrás</button>
+          <button v-if="step < 3" class="cui-btn cui-btn--primary" type="button" @click="step++">Siguiente <i class="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+          <button v-else class="cui-btn cui-btn--primary" type="submit" :disabled="saving"><i class="fa-solid fa-floppy-disk" aria-hidden="true" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear producto' }}</button>
         </footer>
       </form>
     </div>

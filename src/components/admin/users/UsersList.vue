@@ -25,7 +25,7 @@ function initial(user: UserDTO) {
     <ul v-else-if="users.length" class="users__list">
       <li v-for="user in users" :key="user._id" class="user" :data-role="user.accountType">
         <span class="user__avatar" aria-hidden="true">
-          <i v-if="user.accountType === 'customer'" class="fa-solid fa-user" />
+          <i v-if="user.accountType === 'customer'" class="fa-solid fa-user" aria-hidden="true" />
           <template v-else>{{ initial(user) }}</template>
         </span>
         <div class="user__body">
@@ -39,8 +39,8 @@ function initial(user: UserDTO) {
           </p>
         </div>
         <div class="user__actions">
-          <button type="button" class="cui-icon-btn" :aria-label="`Editar ${user.email}`" title="Editar" @click="emit('edit', user)"><i class="fa-solid fa-pen" /></button>
-          <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${user.email}`" title="Eliminar" @click="emit('remove', user)"><i class="fa-solid fa-trash" /></button>
+          <button type="button" class="cui-icon-btn" :aria-label="`Editar ${user.email}`" title="Editar" @click="emit('edit', user)"><i class="fa-solid fa-pen" aria-hidden="true" /></button>
+          <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${user.email}`" title="Eliminar" @click="emit('remove', user)"><i class="fa-solid fa-trash" aria-hidden="true" /></button>
         </div>
       </li>
     </ul>
@@ -49,7 +49,7 @@ function initial(user: UserDTO) {
       <i class="fa-solid fa-users" aria-hidden="true" />
       <strong>{{ searching ? 'Nadie coincide con esa búsqueda' : 'No hay usuarios en este grupo' }}</strong>
       <p>{{ searching ? 'Prueba con otro nombre o correo.' : 'Crea un usuario para darle acceso al panel.' }}</p>
-      <button v-if="!searching" type="button" class="cui-btn cui-btn--primary" @click="emit('create')"><i class="fa-solid fa-user-plus" /> Nuevo usuario</button>
+      <button v-if="!searching" type="button" class="cui-btn cui-btn--primary" @click="emit('create')"><i class="fa-solid fa-user-plus" aria-hidden="true" /> Nuevo usuario</button>
     </div>
   </section>
 </template>

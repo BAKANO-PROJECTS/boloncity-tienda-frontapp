@@ -92,7 +92,7 @@ watch(theme, () => nextTick(render))
 </script>
 
 <template>
-  <section class="chart-card">
+  <section class="chart-card cui-panel">
     <header class="chart-card__head">
       <div>
         <h2>{{ title }}</h2>
@@ -107,15 +107,11 @@ watch(theme, () => nextTick(render))
 
 <style scoped lang="scss">
 .chart-card {
-  background: var(--admin-surface);
-  border: 1px solid var(--admin-line);
-  border-radius: var(--admin-radius, 18px);
-  box-shadow: var(--admin-shadow);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   min-width: 0;
-  padding: 1rem 1.1rem;
+  padding: 1rem;
 }
 
 .chart-card__head {
@@ -124,7 +120,7 @@ watch(theme, () => nextTick(render))
   gap: 1rem;
   justify-content: space-between;
 
-  h2 { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   p { color: var(--admin-muted); font-size: 0.76rem; margin: 0.2rem 0 0; }
   b { color: var(--admin-text); }
   strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }

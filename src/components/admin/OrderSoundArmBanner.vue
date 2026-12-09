@@ -27,18 +27,18 @@ function onVolume(event: Event) {
 
 <template>
   <section v-if="visible" class="sound-arm" role="status">
-    <i class="fa-solid fa-bell-slash sound-arm__icon" />
+    <i class="fa-solid fa-bell-slash sound-arm__icon" aria-hidden="true" />
     <div class="sound-arm__text">
       <strong>{{ muted ? 'Los avisos están silenciados' : 'Activa el aviso de pedidos nuevos' }}</strong>
       <span v-if="muted">Alguien silenció el sonido en este equipo. Actívalo para escuchar cuando entre un pedido.</span>
       <span v-else>El navegador no deja sonar nada hasta que toques la pantalla, y hay que hacerlo cada vez que se recarga la página.</span>
     </div>
     <button type="button" class="sound-arm__btn" @click="activate">
-      <i class="fa-solid fa-volume-high" /> Activar sonido
+      <i class="fa-solid fa-volume-high" aria-hidden="true" /> Activar sonido
     </button>
   </section>
   <section v-else class="sound-arm sound-arm--ok" role="status">
-    <i class="fa-solid fa-bell sound-arm__icon" />
+    <i class="fa-solid fa-bell sound-arm__icon" aria-hidden="true" />
     <div class="sound-arm__text">
       <strong>Aviso de pedidos activado</strong>
       <span>Sonará cuando entre un pedido nuevo. Si recargas la página, hay que activarlo otra vez.</span>
@@ -49,7 +49,7 @@ function onVolume(event: Event) {
       <span>{{ Math.round(volume * 100) }}%</span>
     </label>
     <button type="button" class="sound-arm__btn sound-arm__btn--ghost" @click="test">
-      <i class="fa-solid fa-play" /> Probar
+      <i class="fa-solid fa-play" aria-hidden="true" /> Probar
     </button>
   </section>
 </template>

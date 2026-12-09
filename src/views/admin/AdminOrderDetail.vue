@@ -118,6 +118,7 @@ onMounted(async () => {
   font-size: 0.82rem;
   font-weight: 800;
   gap: 0.45rem;
+  min-height: 44px;
   padding: 0.35rem 0.6rem 0.35rem 0.2rem;
   text-decoration: none;
   transition: color 0.2s ease;

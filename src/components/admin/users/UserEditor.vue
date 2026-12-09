@@ -39,7 +39,7 @@ const emit = defineEmits<{ close: []; submit: [] }>()
 
       <footer class="cui-footer">
         <button type="button" class="cui-btn cui-btn--ghost" @click="emit('close')">Cancelar</button>
-        <button type="submit" class="cui-btn cui-btn--primary" :disabled="saving"><i class="fa-solid fa-floppy-disk" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear usuario' }}</button>
+        <button type="submit" class="cui-btn cui-btn--primary" :disabled="saving"><i class="fa-solid fa-floppy-disk" aria-hidden="true" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear usuario' }}</button>
       </footer>
     </form>
   </ModalShell>

@@ -9,7 +9,7 @@ defineEmits<{ menu: []; store: [] }>()
 <template>
   <header class="admin-topbar">
     <div class="admin-topbar__left">
-      <button class="admin-topbar__menu" type="button" aria-label="Abrir menú" @click="$emit('menu')"><i class="fa-solid fa-bars-staggered" /></button>
+      <button class="admin-topbar__menu" type="button" aria-label="Abrir menú" @click="$emit('menu')"><i class="fa-solid fa-bars-staggered" aria-hidden="true" /></button>
       <BranchSelector />
     </div>
     <div class="admin-topbar__right">
@@ -47,8 +47,8 @@ defineEmits<{ menu: []; store: [] }>()
   border-radius: 12px;
   color: var(--admin-text);
   display: flex;
-  flex: 0 0 40px;
-  height: 40px;
+  flex: 0 0 44px;
+  height: 44px;
   justify-content: center;
 }
 
@@ -61,7 +61,7 @@ defineEmits<{ menu: []; store: [] }>()
   font-size: 0.78rem;
   font-weight: 800;
   gap: 0.4rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.5rem 0.85rem;
   transition: filter 0.2s ease;
 

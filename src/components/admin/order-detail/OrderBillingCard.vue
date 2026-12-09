@@ -13,7 +13,7 @@ const hasBilling = computed(() => {
 <template>
   <article class="od-card">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--yellow" aria-hidden="true"><i class="fa-solid fa-file-invoice" /></span>
+      <span class="card-head__icon card-head__icon--yellow" aria-hidden="true"><i class="fa-solid fa-file-invoice" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Facturación</p>
         <h2>{{ hasBilling ? 'Pidió factura' : 'Consumidor final' }}</h2>

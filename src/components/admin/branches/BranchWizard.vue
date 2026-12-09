@@ -22,7 +22,7 @@ function imageChange(event: Event) { const file = (event.target as HTMLInputElem
         <strong>{{ form.name || 'Nueva sucursal' }}</strong>
         <small>{{ form.city || 'Ciudad por definir' }}</small>
         <span class="cui-chip" :class="form.isActive ? 'cui-chip--good' : 'cui-chip--bad'">{{ form.isActive ? 'Activa' : 'Inactiva' }}</span>
-        <label class="cui-btn cui-btn--ghost preview__upload"><input type="file" accept="image/*" @change="imageChange" /><i class="fa-solid fa-image" /> {{ form.imagePreview ? 'Cambiar foto' : 'Subir foto' }}</label>
+        <label class="cui-btn cui-btn--ghost preview__upload"><input type="file" accept="image/*" @change="imageChange" /><i class="fa-solid fa-image" aria-hidden="true" /> {{ form.imagePreview ? 'Cambiar foto' : 'Subir foto' }}</label>
       </aside>
 
       <section class="form">
@@ -56,9 +56,9 @@ function imageChange(event: Event) { const file = (event.target as HTMLInputElem
         </Transition>
 
         <footer class="cui-footer form__footer">
-          <button v-if="step > 1" type="button" class="cui-btn" @click="step--"><i class="fa-solid fa-arrow-left" /> Atrás</button>
-          <button v-if="step < 3" type="button" class="cui-btn cui-btn--primary" @click="step++">Siguiente <i class="fa-solid fa-arrow-right" /></button>
-          <button v-else type="submit" class="cui-btn cui-btn--primary" :disabled="saving"><i class="fa-solid fa-floppy-disk" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear sucursal' }}</button>
+          <button v-if="step > 1" type="button" class="cui-btn" @click="step--"><i class="fa-solid fa-arrow-left" aria-hidden="true" /> Atrás</button>
+          <button v-if="step < 3" type="button" class="cui-btn cui-btn--primary" @click="step++">Siguiente <i class="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+          <button v-else type="submit" class="cui-btn cui-btn--primary" :disabled="saving"><i class="fa-solid fa-floppy-disk" aria-hidden="true" /> {{ saving ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear sucursal' }}</button>
         </footer>
       </section>
     </form>
