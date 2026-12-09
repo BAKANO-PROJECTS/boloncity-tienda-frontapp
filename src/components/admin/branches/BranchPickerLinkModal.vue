@@ -63,29 +63,29 @@ watch(() => [props.open, environment.value], () => { if (props.open) void load()
     <div class="link">
       <div class="link__env">
         <button type="button" :class="{ active: environment === 'production' }" @click="environment = 'production'">
-          Producción <i v-if="currentKey('production')" class="fa-solid fa-circle-check" />
+          Producción <i v-if="currentKey('production')" class="fa-solid fa-circle-check" aria-hidden="true" />
         </button>
         <button type="button" :class="{ active: environment === 'development' }" @click="environment = 'development'">
-          Desarrollo <i v-if="currentKey('development')" class="fa-solid fa-circle-check" />
+          Desarrollo <i v-if="currentKey('development')" class="fa-solid fa-circle-check" aria-hidden="true" />
         </button>
       </div>
 
       <p class="link__note">
-        <i class="fa-solid fa-circle-info" />
+        <i class="fa-solid fa-circle-info" aria-hidden="true" />
         Cada entorno de Picker tiene sus propias tiendas y llaves. Vincular aquí solo afecta
         al entorno seleccionado.
       </p>
 
-      <p v-if="loading" class="link__state"><i class="fa-solid fa-spinner fa-spin" /> Cargando tiendas de Picker...</p>
-      <p v-else-if="loadError" class="link__state link__state--bad"><i class="fa-solid fa-triangle-exclamation" /> {{ loadError }}</p>
-      <p v-else-if="!stores.length" class="link__state"><i class="fa-solid fa-store-slash" /> Picker no devolvió tiendas en este entorno.</p>
+      <p v-if="loading" class="link__state"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true" /> Cargando tiendas de Picker...</p>
+      <p v-else-if="loadError" class="link__state link__state--bad"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true" /> {{ loadError }}</p>
+      <p v-else-if="!stores.length" class="link__state"><i class="fa-solid fa-store-slash" aria-hidden="true" /> Picker no devolvió tiendas en este entorno.</p>
 
       <div v-else class="link__list">
         <article v-for="store in stores" :key="store.token" class="store" :class="{ taken: store.linkedTo && store.linkedTo !== branch?.name }">
           <div class="store__info">
             <strong>{{ store.companyName }}</strong>
-            <small v-if="store.linkedTo === branch?.name" class="store__mine"><i class="fa-solid fa-link" /> Vinculada a esta sucursal</small>
-            <small v-else-if="store.linkedTo"><i class="fa-solid fa-lock" /> Ya usada por {{ store.linkedTo }}</small>
+            <small v-if="store.linkedTo === branch?.name" class="store__mine"><i class="fa-solid fa-link" aria-hidden="true" /> Vinculada a esta sucursal</small>
+            <small v-else-if="store.linkedTo"><i class="fa-solid fa-lock" aria-hidden="true" /> Ya usada por {{ store.linkedTo }}</small>
             <small v-else>Disponible</small>
           </div>
           <button
@@ -93,7 +93,7 @@ watch(() => [props.open, environment.value], () => { if (props.open) void load()
             :disabled="Boolean(linkingToken) || store.linkedTo === branch?.name"
             @click="link(store)"
           >
-            <i :class="linkingToken === store.token ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-plug'" />
+            <i :class="linkingToken === store.token ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-plug'" aria-hidden="true" />
             {{ store.linkedTo === branch?.name ? 'Vinculada' : linkingToken === store.token ? 'Vinculando…' : 'Vincular' }}
           </button>
         </article>
