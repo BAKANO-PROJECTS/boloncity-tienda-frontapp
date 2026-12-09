@@ -42,7 +42,7 @@ async function submit() {
 <template>
   <div class="refund-confirm">
     <p class="refund-confirm__warning">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       Vas a devolver <strong>{{ formatCurrency(order.total) }}</strong> a la tarjeta del cliente y el pedido
       <strong>{{ order.orderNumber }}</strong> quedará cancelado. Esta acción no se puede deshacer.
     </p>
@@ -53,7 +53,7 @@ async function submit() {
     <div class="refund-confirm__actions">
       <button type="button" class="ghost" :disabled="submitting" @click="cancel">No devolver</button>
       <button type="button" class="danger" :disabled="submitting || !reason.trim()" @click="submit">
-        <i class="fa-solid fa-rotate-left" /> {{ submitting ? 'REVERSANDO...' : 'CONFIRMAR DEVOLUCIÓN' }}
+        <i class="fa-solid fa-rotate-left" aria-hidden="true" /> {{ submitting ? 'REVERSANDO...' : 'CONFIRMAR DEVOLUCIÓN' }}
       </button>
     </div>
   </div>
