@@ -56,7 +56,7 @@ const scheduledLabel = computed(() =>
   >
     <button class="order-card__main" type="button" :aria-label="`Abrir ${order.orderNumber}`" @click="emit('open', order._id)">
       <span class="order-card__top">
-        <span class="order-card__drag-handle" title="Arrastra a otra columna" aria-label="Arrastrar orden" @click.stop><i class="fa-solid fa-grip-vertical" /></span>
+        <span class="order-card__drag-handle" title="Arrastra a otra columna" aria-label="Arrastrar orden" @click.stop><i class="fa-solid fa-grip-vertical" aria-hidden="true" /></span>
         <strong class="order-card__number">{{ order.orderNumber }}</strong>
         <span v-if="elapsedLabel" class="cui-chip order-card__timer" :class="timerChip" :title="`Hace ${elapsedLabel}`">
           <i class="fa-regular fa-clock" aria-hidden="true" /> {{ elapsedLabel }}
@@ -75,7 +75,7 @@ const scheduledLabel = computed(() =>
 
       <span class="cui-chip order-card__pay" :class="payChip">
         <i :class="['fa-solid', payment.icon]" aria-hidden="true" /> {{ payment.label }}
-        <i v-if="order.billing?.docNumber" class="fa-solid fa-file-invoice order-card__invoice" title="Pide factura" aria-label="Pide factura" />
+        <i v-if="order.billing?.docNumber" class="fa-solid fa-file-invoice order-card__invoice" title="Pide factura" role="img" aria-label="Pide factura" />
       </span>
 
       <span v-if="order.branch?.name" class="order-card__branch"><i class="fa-solid fa-location-dot" aria-hidden="true" /> {{ order.branch.name }}</span>
