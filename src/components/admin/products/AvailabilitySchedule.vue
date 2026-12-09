@@ -28,7 +28,7 @@ function toggle() {
   <section class="schedule" :class="{ 'schedule--invalid': message, 'schedule--on': enabled }">
     <button type="button" class="schedule__toggle" :aria-pressed="enabled" @click="toggle">
       <span class="schedule__toggle-info">
-        <i class="fa-solid fa-calendar-days" />
+        <i class="fa-solid fa-calendar-days" aria-hidden="true" />
         <span><strong>Programar visibilidad</strong><small>Opcional — muestra u oculta el producto en fechas específicas</small></span>
       </span>
       <span class="schedule__switch" :class="{ active: enabled }"><b /></span>
@@ -40,8 +40,8 @@ function toggle() {
         <BaseDatePicker inline :model-value="deactivation" :min-date="todayValue" label="Finalizar el" @update:model-value="emit('update:deactivation', $event)" />
       </div>
       <div v-if="activation || deactivation" class="schedule__summary">
-        <span v-if="activation"><i class="fa-solid fa-eye" /> Visible desde {{ formatDate(activation) }}</span>
-        <span v-if="deactivation"><i class="fa-solid fa-eye-slash" /> Se ocultará el {{ formatDate(deactivation) }}</span>
+        <span v-if="activation"><i class="fa-solid fa-eye" aria-hidden="true" /> Visible desde {{ formatDate(activation) }}</span>
+        <span v-if="deactivation"><i class="fa-solid fa-eye-slash" aria-hidden="true" /> Se ocultará el {{ formatDate(deactivation) }}</span>
       </div>
       <small v-if="message" class="schedule__msg-bad">{{ message }}</small>
       <small v-else>Si defines una fecha final, el producto dejará de mostrarse al cliente ese día.</small>

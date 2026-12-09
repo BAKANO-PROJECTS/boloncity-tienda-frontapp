@@ -29,7 +29,7 @@ async function toggle() {
     :title="muted ? 'Activar sonidos de pedidos' : 'Silenciar sonidos de pedidos'"
     @click="toggle"
   >
-    <i :class="muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high'" />
+    <i :class="muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high'" aria-hidden="true" />
     <span>{{ muted ? 'Silenciado' : 'Sonido' }}</span>
   </button>
 </template>
@@ -46,7 +46,7 @@ async function toggle() {
   font-size: 0.78rem;
   font-weight: 800;
   gap: 0.45rem;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.55rem 1rem;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }

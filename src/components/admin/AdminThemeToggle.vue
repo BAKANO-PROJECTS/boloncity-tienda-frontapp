@@ -26,8 +26,8 @@ function onClick(event: MouseEvent) {
     @click="onClick"
   >
     <span class="theme-toggle__track" aria-hidden="true">
-      <i class="fa-solid fa-sun" />
-      <i class="fa-solid fa-moon" />
+      <i class="fa-solid fa-sun" aria-hidden="true" />
+      <i class="fa-solid fa-moon" aria-hidden="true" />
       <span class="theme-toggle__thumb" />
     </span>
     <span v-if="withLabel" class="theme-toggle__label">
@@ -44,6 +44,7 @@ function onClick(event: MouseEvent) {
   color: var(--admin-text);
   display: inline-flex;
   gap: 0.6rem;
+  min-height: 44px;
   padding: 0;
 
   &.with-label {

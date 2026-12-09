@@ -64,8 +64,8 @@ async function logout() {
 
     <ModalShell :open="storeModalOpen" title="Ver tienda" subtitle="Abre la tienda como la ve el cliente" size="sm" @close="storeModalOpen = false">
       <div class="store-choice">
-        <button type="button" @click="openStore('/')"><i class="fa-solid fa-store" /><span><strong>Tienda principal</strong><small>Inicio de la tienda</small></span></button>
-        <button type="button" @click="openStore('/catalogo')"><i class="fa-solid fa-eye" /><span><strong>Catálogo</strong><small>Productos como los ve el cliente</small></span></button>
+        <button type="button" @click="openStore('/')"><i class="fa-solid fa-store" aria-hidden="true" /><span><strong>Tienda principal</strong><small>Inicio de la tienda</small></span></button>
+        <button type="button" @click="openStore('/catalogo')"><i class="fa-solid fa-eye" aria-hidden="true" /><span><strong>Catálogo</strong><small>Productos como los ve el cliente</small></span></button>
       </div>
     </ModalShell>
   </div>

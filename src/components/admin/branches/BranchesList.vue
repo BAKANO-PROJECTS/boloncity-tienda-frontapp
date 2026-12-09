@@ -56,7 +56,7 @@ function horario(branch: BranchDTO) {
       <i class="fa-solid fa-store" aria-hidden="true" />
       <strong>Aún no hay sucursales</strong>
       <p>Crea el primer local para empezar a recibir pedidos.</p>
-      <button type="button" class="cui-btn cui-btn--primary" @click="emit('create')"><i class="fa-solid fa-plus" /> Crear sucursal</button>
+      <button type="button" class="cui-btn cui-btn--primary" @click="emit('create')"><i class="fa-solid fa-plus" aria-hidden="true" /> Crear sucursal</button>
     </div>
 
     <ul v-else class="branches__list">
@@ -89,10 +89,10 @@ function horario(branch: BranchDTO) {
 
         <div class="branch__actions">
           <button type="button" class="cui-btn cui-btn--ghost" @click="emit('picker', branch)">
-            <i class="fa-solid fa-plug" /> {{ branch.pickerStore?.hasProdKey || branch.pickerStore?.hasDevKey ? 'Picker' : 'Conectar Picker' }}
+            <i class="fa-solid fa-plug" aria-hidden="true" /> {{ branch.pickerStore?.hasProdKey || branch.pickerStore?.hasDevKey ? 'Picker' : 'Conectar Picker' }}
           </button>
-          <button type="button" class="cui-icon-btn" :aria-label="`Editar ${branch.name}`" title="Editar" @click="emit('edit', branch)"><i class="fa-solid fa-pen" /></button>
-          <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${branch.name}`" title="Eliminar" @click="emit('remove', branch)"><i class="fa-solid fa-trash" /></button>
+          <button type="button" class="cui-icon-btn" :aria-label="`Editar ${branch.name}`" title="Editar" @click="emit('edit', branch)"><i class="fa-solid fa-pen" aria-hidden="true" /></button>
+          <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${branch.name}`" title="Eliminar" @click="emit('remove', branch)"><i class="fa-solid fa-trash" aria-hidden="true" /></button>
         </div>
       </li>
     </ul>

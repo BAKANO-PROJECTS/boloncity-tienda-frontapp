@@ -84,7 +84,7 @@ watch(totalPages, (pages) => { if (currentPage.value > pages) currentPage.value 
     <main class="cui-page">
       <PageHead eyebrow="Catálogo" title="Productos" description="Precios, fotos y en qué locales se vende cada producto." :facts="facts">
         <template #actions>
-          <button type="button" class="cui-btn cui-btn--primary" @click="openCreate"><i class="fa-solid fa-plus" /> Nuevo producto</button>
+          <button type="button" class="cui-btn cui-btn--primary" @click="openCreate"><i class="fa-solid fa-plus" aria-hidden="true" /> Nuevo producto</button>
         </template>
       </PageHead>
       <ProductsToolbar v-model:search-query="searchQuery" v-model:selected-category="selectedCategory" v-model:status-filter="statusFilter" :category-options="categoryOptions" :loading="loading" :result-range="resultRange" @reset="resetFilters" />

@@ -1,0 +1,124 @@
+// Campos, buscador e interruptores. Lo importa ui.scss; va anidado bajo `html` por la misma razón que explica ese archivo.
+html {
+  /* Campos */
+  .cui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+
+    > span {
+      color: var(--admin-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    > span em { color: var(--admin-subtle); font-size: 0.72rem; font-style: normal; font-weight: 600; margin-left: 0.3rem; }
+    > small { color: var(--admin-muted); font-size: 0.74rem; line-height: 1.4; }
+
+    input:not([type='checkbox']):not([type='file']):not([type='range']),
+    textarea {
+      background: var(--admin-input-bg);
+      border: 1px solid var(--admin-line-strong);
+      border-radius: 12px;
+      color: var(--admin-text);
+      font-size: 0.92rem;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+
+      &::placeholder { color: var(--admin-subtle); }
+      &:focus { border-color: var(--admin-accent); box-shadow: 0 0 0 3px var(--admin-accent-soft); outline: none; }
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+  }
+
+  /* Buscador con ícono */
+  .cui-search {
+    align-items: center;
+    background: var(--admin-input-bg);
+    border: 1px solid var(--admin-line-strong);
+    border-radius: 14px;
+    display: flex;
+    gap: 0.55rem;
+    min-height: 46px;
+    padding: 0 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within { border-color: var(--admin-accent); box-shadow: 0 0 0 3px var(--admin-accent-soft); }
+    > i { color: var(--admin-subtle); font-size: 0.85rem; }
+
+    input {
+      background: transparent;
+      border: 0;
+      color: var(--admin-text);
+      flex: 1 1 auto;
+      font-size: 0.92rem;
+      min-height: 44px;
+      min-width: 0;
+      outline: none;
+      padding: 0;
+      &::placeholder { color: var(--admin-subtle); }
+    }
+
+    button { background: transparent; border: 0; color: var(--admin-muted); cursor: pointer; font-size: 1rem; padding: 0.25rem; }
+  }
+
+  /* Interruptor tipo fila: <button class="cui-switch" :class="{ 'is-on': value }"> */
+  .cui-switch {
+    align-items: center;
+    background: var(--admin-surface-2);
+    border: 1px solid var(--admin-line);
+    border-radius: 14px;
+    color: var(--admin-text);
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    min-height: 64px;
+    padding: 0.7rem 0.85rem;
+    text-align: left;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+
+    &:focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+    > i { color: var(--admin-accent); width: 18px; }
+
+    > span:not(.cui-switch__knob) {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+      strong { font-size: 0.86rem; }
+      small { color: var(--admin-muted); font-size: 0.74rem; line-height: 1.35; margin-top: 0.1rem; }
+    }
+
+    &.is-on { background: var(--admin-accent-soft); border-color: color-mix(in srgb, var(--admin-accent) 35%, transparent); }
+  }
+
+  .cui-switch__knob {
+    background: var(--admin-line-strong);
+    border-radius: 999px;
+    flex: 0 0 44px;
+    height: 26px;
+    padding: 3px;
+    position: relative;
+    transition: background-color 0.25s ease;
+
+    &::after {
+      background: var(--admin-surface);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      content: '';
+      display: block;
+      height: 20px;
+      transition: transform 0.25s var(--admin-ease);
+      width: 20px;
+    }
+
+  }
+
+  .cui-switch.is-on .cui-switch__knob { background: var(--admin-accent); }
+  .cui-switch.is-on .cui-switch__knob::after { transform: translateX(18px); }
+}

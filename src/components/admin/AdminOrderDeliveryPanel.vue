@@ -20,7 +20,7 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
 <template>
   <article class="od-card delivery">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--blue" aria-hidden="true"><i :class="['fa-solid', isDelivery ? 'fa-motorcycle' : 'fa-bag-shopping']" /></span>
+      <span class="card-head__icon card-head__icon--blue" aria-hidden="true"><i :class="['fa-solid', isDelivery ? 'fa-motorcycle' : 'fa-bag-shopping']" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Entrega</p>
         <h2>{{ isDelivery ? 'Delivery a domicilio' : 'Retiro en el local' }}</h2>
@@ -51,7 +51,7 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
 
     <template v-if="isDelivery">
       <div class="delivery__picker">
-        <span class="delivery__picker-icon" aria-hidden="true"><i :class="['fa-solid', statusIcon]" /></span>
+        <span class="delivery__picker-icon" aria-hidden="true"><i :class="['fa-solid', statusIcon]" aria-hidden="true" /></span>
         <div>
           <small>Picker</small>
           <strong>{{ pickerStatus || (order.picker?.bookingId ? 'Esperando actualización' : 'Todavía sin motorizado') }}</strong>
@@ -101,7 +101,7 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
     font-size: 0.78rem;
     font-weight: 800;
     gap: 0.4rem;
-    min-height: 38px;
+    min-height: 44px;
     padding: 0.4rem 0.9rem;
 
     &:disabled { cursor: wait; opacity: 0.6; }
@@ -149,7 +149,8 @@ const canSearch = computed(() => props.order.picker?.searchState === 'on_hold' |
     font-size: 0.76rem;
     font-weight: 800;
     gap: 0.35rem;
-    padding: 0.45rem 0.8rem;
+    min-height: 44px;
+    padding: 0.45rem 0.9rem;
     text-decoration: none;
   }
 }

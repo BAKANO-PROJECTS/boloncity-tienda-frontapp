@@ -1,19 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import OrderService, { type OrderDTO } from '@/services/OrderService'
-import { useToast } from '@/composables/useToast'
+import type { OrderDTO } from '@/services/OrderService'
 import { useUserStore } from '@/stores/user'
+import OrderRefundConfirm from './order-detail/OrderRefundConfirm.vue'
 
 const props = defineProps<{ order: OrderDTO }>()
 const emit = defineEmits<{ (e: 'refunded', order: OrderDTO): void }>()
 
-const { success, error } = useToast()
 // Devolver el dinero es privilegio de administración general, igual que cancelar.
 const userStore = useUserStore()
 const canOperateRefund = computed(() => userStore.accountType === 'admin' || userStore.allBranches)
 const confirming = ref(false)
-const reason = ref('')
-const submitting = ref(false)
 
 /** PayPhone solo acepta el reverso el mismo día del pago y hasta las 20:00 EC. */
 const REFUND_CUTOFF_HOUR = 20
@@ -72,48 +69,28 @@ function formatCurrency(amount: number) {
 function formatDate(value?: string) {
   return value ? new Date(value).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' }) : ''
 }
-
-function cancel() {
-  confirming.value = false
-  reason.value = ''
-}
-
-async function submit() {
-  if (!reason.value.trim()) { error('Escribe el motivo de la devolución.'); return }
-  try {
-    submitting.value = true
-    const response = await OrderService.refund(props.order._id, reason.value.trim())
-    emit('refunded', response.data.order)
-    success('PayPhone aprobó el reverso. El pedido quedó cancelado.')
-    cancel()
-  } catch (requestError: any) {
-    error(requestError?.message || 'PayPhone rechazó el reverso.')
-  } finally {
-    submitting.value = false
-  }
-}
 </script>
 
 <template>
   <article class="od-card refund-card">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--green"><i class="fa-solid" :class="isCard ? 'fa-credit-card' : 'fa-money-bill-wave'" /></span>
+      <span class="card-head__icon card-head__icon--green"><i class="fa-solid" :class="isCard ? 'fa-credit-card' : 'fa-money-bill-wave'" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Pago</p>
         <h2>{{ isCard ? 'Tarjeta vía PayPhone' : 'Efectivo' }}</h2>
       </div>
       <span class="refund-badge" :class="`refund-badge--${payState.key}`">
-        <i class="fa-solid" :class="payState.icon" />
+        <i class="fa-solid" :class="payState.icon" aria-hidden="true" />
         {{ payState.label }}
       </span>
     </div>
 
     <p v-if="payState.key === 'unpaid'" class="pay-warning">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       <span><strong>Este pedido NO está pagado.</strong> El cliente no completó el pago con tarjeta. No lo prepares ni lo entregues hasta que el pago se confirme.</span>
     </p>
     <p v-else-if="payState.key === 'cash'" class="pay-info">
-      <i class="fa-solid fa-money-bill-wave" />
+      <i class="fa-solid fa-money-bill-wave" aria-hidden="true" />
       <span>Se paga en <strong>efectivo al entregar</strong>. El motorizado cobra ${{ (order.total / 100).toFixed(2) }}.</span>
     </p>
 
@@ -129,53 +106,37 @@ async function submit() {
     </dl>
 
     <p v-if="refund?.status === 'refunded'" class="refund-note refund-note--ok">
-      <i class="fa-solid fa-circle-check" />
+      <i class="fa-solid fa-circle-check" aria-hidden="true" />
       Devuelto {{ formatDate(refund.refundedAt) }} por {{ refund.requestedByEmail || 'un administrador' }}<template v-if="refund.reason">: {{ refund.reason }}</template>
     </p>
 
     <p v-else-if="refund?.status === 'failed'" class="refund-note refund-note--bad">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       PayPhone rechazó el reverso: {{ refund.errorMessage || 'sin detalle' }}<template v-if="refund.errorCode"> (código {{ refund.errorCode }})</template>
     </p>
 
     <p v-if="cancelledButCharged" class="pay-warning">
-      <i class="fa-solid fa-triangle-exclamation" />
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true" />
       <span><strong>Pedido cancelado con el cobro vigente.</strong> Cancelar no anula el pago con tarjeta:
         para devolver el dinero usa el botón de devolución de esta tarjeta.</span>
     </p>
 
     <template v-if="isCard && isPaid && refund?.status !== 'refunded'">
       <p v-if="!canOperateRefund" class="refund-note refund-note--muted">
-        <i class="fa-solid fa-lock" /> Solo administración general puede devolver el pago de un pedido.
+        <i class="fa-solid fa-lock" aria-hidden="true" /> Solo administración general puede devolver el pago de un pedido.
       </p>
       <p v-else-if="!windowState.open" class="refund-note refund-note--muted">
-        <i class="fa-solid fa-clock" /> {{ windowState.reason }}
+        <i class="fa-solid fa-clock" aria-hidden="true" /> {{ windowState.reason }}
       </p>
 
       <div v-else-if="!confirming" class="refund-actions">
         <p class="refund-hint">El reverso es siempre por el total: PayPhone no admite devoluciones parciales.</p>
         <button type="button" class="refund-trigger" :disabled="!canRefund" @click="confirming = true">
-          <i class="fa-solid fa-rotate-left" /> DEVOLVER {{ formatCurrency(order.total) }}
+          <i class="fa-solid fa-rotate-left" aria-hidden="true" /> DEVOLVER {{ formatCurrency(order.total) }}
         </button>
       </div>
 
-      <div v-else class="refund-confirm">
-        <p class="refund-confirm__warning">
-          <i class="fa-solid fa-triangle-exclamation" />
-          Vas a devolver <strong>{{ formatCurrency(order.total) }}</strong> a la tarjeta del cliente y el pedido
-          <strong>{{ order.orderNumber }}</strong> quedará cancelado. Esta acción no se puede deshacer.
-        </p>
-        <label class="refund-reason">
-          <span>Motivo de la devolución</span>
-          <input v-model="reason" placeholder="Ej: producto agotado, cliente canceló" :disabled="submitting" />
-        </label>
-        <div class="refund-confirm__actions">
-          <button type="button" class="ghost" :disabled="submitting" @click="cancel">Cancelar</button>
-          <button type="button" class="danger" :disabled="submitting || !reason.trim()" @click="submit">
-            <i class="fa-solid fa-rotate-left" /> {{ submitting ? 'REVERSANDO...' : 'CONFIRMAR DEVOLUCIÓN' }}
-          </button>
-        </div>
-      </div>
+      <OrderRefundConfirm v-else :order="order" @refunded="emit('refunded', $event)" @close="confirming = false" />
     </template>
   </article>
 </template>
@@ -254,51 +215,5 @@ async function submit() {
 
   &:hover:not(:disabled) { background: var(--admin-danger-soft); }
   &:disabled { opacity: 0.5; }
-}
-
-.refund-confirm {
-  background: var(--admin-danger-soft);
-  border: 1px solid color-mix(in srgb, var(--admin-danger) 30%, transparent);
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 0.85rem;
-}
-
-.refund-confirm__warning { align-items: flex-start; color: var(--admin-danger); display: flex; font-size: 0.8rem; gap: 0.45rem; line-height: 1.45; margin: 0; }
-
-.refund-reason {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-
-  span { color: var(--admin-danger); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-
-  input {
-    background: var(--admin-input-bg);
-    border: 1px solid var(--admin-line-strong);
-    border-radius: 10px;
-    color: var(--admin-text);
-    min-height: 44px;
-    padding: 0.55rem 0.7rem;
-    width: 100%;
-  }
-}
-
-.refund-confirm__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  button { border-radius: 12px; font-size: 0.78rem; font-weight: 800; min-height: 44px; padding: 0.6rem 1rem; }
-  .ghost { background: var(--admin-surface); border: 1px solid var(--admin-line-strong); color: var(--admin-text); }
-  .danger { background: var(--admin-danger); color: var(--admin-on-accent); }
-  .danger:disabled { opacity: 0.55; }
-}
-
-@media (min-width: 640px) {
-  .refund-confirm__actions { flex-direction: row; justify-content: flex-end; }
-  .refund-confirm__actions button { flex: 0 0 auto; min-width: 160px; }
 }
 </style>

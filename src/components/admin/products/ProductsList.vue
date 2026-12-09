@@ -51,8 +51,8 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
           <div class="row__main">
             <div class="row__title">
               <button type="button" class="row__name" @click="emit('edit', product)">{{ displayProductName(product.name) }}</button>
-              <span v-if="product.isBestSeller" class="cui-chip cui-chip--yellow"><i class="fa-solid fa-fire" /> Best seller</span>
-              <span v-else-if="product.isFeatured" class="cui-chip cui-chip--yellow"><i class="fa-solid fa-star" /> Destacado</span>
+              <span v-if="product.isBestSeller" class="cui-chip cui-chip--yellow"><i class="fa-solid fa-fire" aria-hidden="true" /> Best seller</span>
+              <span v-else-if="product.isFeatured" class="cui-chip cui-chip--yellow"><i class="fa-solid fa-star" aria-hidden="true" /> Destacado</span>
             </div>
             <p class="row__meta">
               <span v-if="product.code" class="row__code">{{ product.code }}</span>
@@ -74,8 +74,8 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
           </div>
 
           <div class="row__actions">
-            <button type="button" class="cui-btn cui-btn--ghost row__edit" :aria-label="`Editar ${displayProductName(product.name)}`" @click="emit('edit', product)"><i class="fa-solid fa-pen" /><span>Editar</span></button>
-            <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${displayProductName(product.name)}`" title="Eliminar" @click="emit('remove', product)"><i class="fa-solid fa-trash" /></button>
+            <button type="button" class="cui-btn cui-btn--ghost row__edit" :aria-label="`Editar ${displayProductName(product.name)}`" @click="emit('edit', product)"><i class="fa-solid fa-pen" aria-hidden="true" /><span>Editar</span></button>
+            <button type="button" class="cui-icon-btn is-danger" :aria-label="`Eliminar ${displayProductName(product.name)}`" title="Eliminar" @click="emit('remove', product)"><i class="fa-solid fa-trash" aria-hidden="true" /></button>
           </div>
         </li>
       </ul>
@@ -89,9 +89,9 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
     </Transition>
 
     <nav v-if="!loading && totalPages > 1" class="pager" aria-label="Paginación de productos">
-      <button type="button" class="cui-btn cui-btn--ghost" :disabled="currentPage === 1" @click="emit('page', currentPage - 1)"><i class="fa-solid fa-arrow-left" /> Anterior</button>
+      <button type="button" class="cui-btn cui-btn--ghost" :disabled="currentPage === 1" @click="emit('page', currentPage - 1)"><i class="fa-solid fa-arrow-left" aria-hidden="true" /> Anterior</button>
       <span>Página <strong>{{ currentPage }}</strong> de {{ totalPages }}</span>
-      <button type="button" class="cui-btn cui-btn--ghost" :disabled="currentPage === totalPages" @click="emit('page', currentPage + 1)">Siguiente <i class="fa-solid fa-arrow-right" /></button>
+      <button type="button" class="cui-btn cui-btn--ghost" :disabled="currentPage === totalPages" @click="emit('page', currentPage + 1)">Siguiente <i class="fa-solid fa-arrow-right" aria-hidden="true" /></button>
     </nav>
   </section>
 </template>
@@ -143,6 +143,7 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
   border: 0;
   color: var(--admin-text);
   cursor: pointer;
+  min-height: 44px;
   font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -185,7 +186,7 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
 .row__actions { display: flex; flex: 0 0 auto; gap: 0.4rem; margin-left: auto; }
 
 /* En celular el lápiz va solo, para que precio, estado y acciones quepan en una línea. */
-.row__edit { border-radius: 12px; height: 38px; min-height: 38px; padding: 0; width: 38px; }
+.row__edit { border-radius: 12px; height: 44px; min-height: 44px; padding: 0; width: 44px; }
 .row__edit span { display: none; }
 
 .pager {
@@ -223,7 +224,7 @@ function scope(product: ProductDTO, byId: Map<string, { name: string }>) {
   .row__side { flex: 0 0 auto; flex-direction: column; align-items: flex-end; padding-left: 0; }
   .row__chips { justify-content: flex-end; }
   .row__actions { margin-left: 0.5rem; }
-  .row__edit { border-radius: 999px; height: auto; min-height: 40px; padding: 0.55rem 1rem; width: auto; }
+  .row__edit { border-radius: 999px; height: auto; min-height: 44px; padding: 0.55rem 1rem; width: auto; }
   .row__edit span { display: inline; }
 }
 

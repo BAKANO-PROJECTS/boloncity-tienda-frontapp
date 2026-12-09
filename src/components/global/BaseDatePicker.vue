@@ -48,7 +48,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="date-picker" :class="{ 'date-picker--open': open, 'date-picker--inline': inline }" @keydown="onKeydown">
     <span>{{ label }}</span>
-    <button type="button" class="date-picker__trigger" :aria-expanded="open" @click="toggle"><i class="fa-solid fa-calendar-days" /> {{ displayValue }}<i class="fa-solid fa-chevron-down" /></button>
+    <button type="button" class="date-picker__trigger" :aria-expanded="open" @click="toggle"><i class="fa-solid fa-calendar-days" aria-hidden="true" /> {{ displayValue }}<i class="fa-solid fa-chevron-down" aria-hidden="true" /></button>
     <Transition name="date-picker-drop"><div v-if="open" class="date-picker__panel" :class="[`date-picker__panel--${panelAlign}`, { 'date-picker__panel--inline': inline }]">
       <div class="date-picker__head"><button type="button" @click="changeMonth(-1)"><i class="fa-solid fa-chevron-left" /></button><strong>{{ title }}</strong><button type="button" @click="changeMonth(1)"><i class="fa-solid fa-chevron-right" /></button></div>
       <div class="date-picker__weekdays"><span v-for="day in weekdays" :key="day">{{ day }}</span></div>

@@ -69,7 +69,7 @@ function selectPreset(key: string) {
     flex: 0 0 auto;
     font-size: 0.76rem;
     font-weight: 800;
-    min-height: 34px;
+    min-height: 44px;
     padding: 0.3rem 0.8rem;
     transition: background 0.2s ease, color 0.2s ease;
 
@@ -98,7 +98,7 @@ function selectPreset(key: string) {
     font-weight: 800;
     gap: 0.45rem;
     justify-content: center;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.45rem 1rem;
     transition: filter 0.2s ease;
 
