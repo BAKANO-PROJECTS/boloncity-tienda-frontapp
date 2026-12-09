@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true" />
       <span class="visually-hidden">Buscar producto</span>
       <input v-model="searchQuery" type="search" placeholder="Buscar por nombre, código o descripción" autocomplete="off" />
-      <button v-if="searchQuery" type="button" aria-label="Borrar búsqueda" @click="searchQuery = ''"><i class="fa-solid fa-xmark" /></button>
+      <button v-if="searchQuery" type="button" aria-label="Borrar búsqueda" @click="searchQuery = ''"><i class="fa-solid fa-xmark" aria-hidden="true" /></button>
     </label>
 
     <div ref="rootEl" class="dropdown" :class="{ open }">
@@ -59,12 +59,12 @@ onBeforeUnmount(() => {
         <ul v-if="open" class="dropdown__menu" role="listbox">
           <li>
             <button type="button" class="dropdown__opt" :class="{ sel: !selectedCategory }" role="option" :aria-selected="!selectedCategory" @click="choose('')">
-              Todas las categorías <i v-if="!selectedCategory" class="fa-solid fa-check" />
+              Todas las categorías <i v-if="!selectedCategory" class="fa-solid fa-check" aria-hidden="true" />
             </button>
           </li>
           <li v-for="opt in categoryOptions" :key="opt.value">
             <button type="button" class="dropdown__opt" :class="{ sel: selectedCategory === opt.value }" role="option" :aria-selected="selectedCategory === opt.value" @click="choose(opt.value)">
-              {{ opt.label }} <i v-if="selectedCategory === opt.value" class="fa-solid fa-check" />
+              {{ opt.label }} <i v-if="selectedCategory === opt.value" class="fa-solid fa-check" aria-hidden="true" />
             </button>
           </li>
         </ul>
@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
 
     <div class="toolbar__meta">
       <span>{{ loading ? 'Cargando…' : resultRange }}</span>
-      <button v-if="hasFilters" type="button" class="toolbar__reset" @click="emit('reset')"><i class="fa-solid fa-rotate-left" /> Limpiar filtros</button>
+      <button v-if="hasFilters" type="button" class="toolbar__reset" @click="emit('reset')"><i class="fa-solid fa-rotate-left" aria-hidden="true" /> Limpiar filtros</button>
     </div>
   </section>
 </template>
