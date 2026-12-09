@@ -33,7 +33,7 @@ onMounted(load)
       <main class="cui-page">
         <PageHead eyebrow="Fidelidad" title="Rewards" description="Cuántos puntos gana el cliente por cada producto que compra." :facts="facts">
           <template #actions>
-            <button type="button" class="cui-btn cui-btn--primary" @click="router.push('/admin/productos')"><i class="fa-solid fa-pen" /> Cambiar puntos</button>
+            <button type="button" class="cui-btn cui-btn--primary" @click="router.push('/admin/productos')"><i class="fa-solid fa-pen" aria-hidden="true" /> Cambiar puntos</button>
           </template>
         </PageHead>
 
