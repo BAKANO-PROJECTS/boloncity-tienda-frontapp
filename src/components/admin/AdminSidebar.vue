@@ -23,9 +23,9 @@ const roleLabel = computed(() => (userStore.accountType === 'branch_admin' ? 'Eq
 <template>
   <aside class="admin-sidebar" :class="{ 'admin-sidebar--mobile': mobile }">
     <div class="admin-sidebar__brand">
-      <div class="admin-sidebar__mark" aria-hidden="true"><i class="fa-solid fa-bowl-food" /></div>
+      <div class="admin-sidebar__mark" aria-hidden="true"><i class="fa-solid fa-bowl-food" aria-hidden="true" /></div>
       <div class="admin-sidebar__brand-copy"><span>Boloncity</span><strong>{{ roleLabel }}</strong></div>
-      <button v-if="mobile" class="admin-sidebar__close" type="button" aria-label="Cerrar menú" @click="emit('close')"><i class="fa-solid fa-xmark" /></button>
+      <button v-if="mobile" class="admin-sidebar__close" type="button" aria-label="Cerrar menú" @click="emit('close')"><i class="fa-solid fa-xmark" aria-hidden="true" /></button>
     </div>
 
     <nav class="admin-sidebar__nav" aria-label="Menú del panel">
@@ -37,7 +37,7 @@ const roleLabel = computed(() => (userStore.accountType === 'branch_admin' ? 'Eq
         :aria-current="isActive(item.path) ? 'page' : undefined"
         @click="emit('navigate', item.path)"
       >
-        <span class="admin-sidebar__icon" aria-hidden="true"><i :class="item.icon" /></span>
+        <span class="admin-sidebar__icon" aria-hidden="true"><i :class="item.icon" aria-hidden="true" /></span>
         <span class="admin-sidebar__label">{{ item.label }}</span>
       </button>
     </nav>
@@ -47,7 +47,7 @@ const roleLabel = computed(() => (userStore.accountType === 'branch_admin' ? 'Eq
       <div class="admin-sidebar__user">
         <span class="admin-sidebar__avatar" aria-hidden="true">{{ (userStore.email || 'A').slice(0, 1).toUpperCase() }}</span>
         <div><strong>{{ userStore.email || 'Admin' }}</strong><small>{{ roleLabel }}</small></div>
-        <button type="button" title="Cerrar sesión" aria-label="Cerrar sesión" @click="emit('logout')"><i class="fa-solid fa-arrow-right-from-bracket" /></button>
+        <button type="button" title="Cerrar sesión" aria-label="Cerrar sesión" @click="emit('logout')"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" /></button>
       </div>
     </div>
   </aside>
@@ -91,7 +91,7 @@ const roleLabel = computed(() => (userStore.accountType === 'branch_admin' ? 'Eq
   strong { font-size: 0.98rem; letter-spacing: -0.02em; }
 }
 
-.admin-sidebar__close { background: var(--admin-hover); border-radius: 10px; color: var(--admin-muted); height: 36px; margin-left: auto; width: 36px; }
+.admin-sidebar__close { background: var(--admin-hover); border-radius: 10px; color: var(--admin-muted); height: 44px; margin-left: auto; width: 44px; }
 
 .admin-sidebar__nav {
   display: flex;
@@ -168,8 +168,8 @@ const roleLabel = computed(() => (userStore.accountType === 'branch_admin' ? 'Eq
     background: transparent;
     border-radius: 10px;
     color: var(--admin-muted);
-    height: 34px;
-    width: 34px;
+    height: 44px;
+    width: 44px;
 
     &:hover { background: var(--admin-danger-soft); color: var(--admin-danger); }
   }
