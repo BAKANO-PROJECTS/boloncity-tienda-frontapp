@@ -21,7 +21,7 @@ function formatDollars(amount: number) {
 <template>
   <article class="od-card items">
     <div class="card-head">
-      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-basket-shopping" /></span>
+      <span class="card-head__icon card-head__icon--green" aria-hidden="true"><i class="fa-solid fa-basket-shopping" aria-hidden="true" /></span>
       <div>
         <p class="card-head__eyebrow">Qué pidió</p>
         <h2>Productos</h2>
@@ -33,7 +33,7 @@ function formatDollars(amount: number) {
       <li v-for="(item, index) in order.items || []" :key="`${item.name}-${index}`" class="items__row">
         <span class="items__qty">{{ item.quantity }}×</span>
         <img v-if="item.image" :src="item.image" :alt="displayProductName(item.name)" loading="lazy" />
-        <span v-else class="items__ph" aria-hidden="true"><i class="fa-solid fa-utensils" /></span>
+        <span v-else class="items__ph" aria-hidden="true"><i class="fa-solid fa-utensils" aria-hidden="true" /></span>
         <strong class="items__name">{{ displayProductName(item.name) }}<span v-if="item.options?.length" class="items__options">{{ describeOptions(item.options) }}</span></strong>
         <span class="items__price">{{ formatDollars(item.price * item.quantity) }}</span>
       </li>
