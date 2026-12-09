@@ -13,7 +13,7 @@ const emit = defineEmits<{ period: [period: 'today' | 'all']; reset: [] }>()
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true" />
       <span class="sr-only">Buscar pedido</span>
       <input v-model.trim="searchQuery" type="search" placeholder="Buscar por número, cliente, teléfono, producto…" autocomplete="off" />
-      <button v-if="searchQuery" type="button" aria-label="Limpiar búsqueda" @click="searchQuery = ''"><i class="fa-solid fa-xmark" /></button>
+      <button v-if="searchQuery" type="button" aria-label="Limpiar búsqueda" @click="searchQuery = ''"><i class="fa-solid fa-xmark" aria-hidden="true" /></button>
     </label>
 
     <div class="cui-segments toolbar__period" role="group" aria-label="Periodo">
@@ -71,7 +71,7 @@ const emit = defineEmits<{ period: [period: 'today' | 'all']; reset: [] }>()
     font-size: 0.76rem;
     font-weight: 700;
     gap: 0.35rem;
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 0.75rem;
 
     &:hover { background: var(--admin-hover); color: var(--admin-text); }
