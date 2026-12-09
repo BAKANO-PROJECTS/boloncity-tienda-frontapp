@@ -37,7 +37,7 @@ function confirmHeld() {
       <div v-if="order" class="cancel-overlay" @click.self="emit('close')">
         <div class="cancel-modal" role="alertdialog" aria-modal="true" aria-labelledby="cancel-modal-title">
           <div class="cancel-modal__body">
-            <span class="cancel-modal__icon"><i class="fa-solid fa-triangle-exclamation" /></span>
+            <span class="cancel-modal__icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true" /></span>
             <h2 id="cancel-modal-title">¿Cancelar la orden {{ order.orderNumber }}?</h2>
             <p>
               El pedido de <b>{{ order.customerName || order.customerEmail }}</b> pasará a
@@ -45,14 +45,14 @@ function confirmHeld() {
             </p>
 
             <p v-if="hasPickerBooking" class="cancel-modal__picker">
-              <i class="fa-solid fa-motorcycle" />
+              <i class="fa-solid fa-motorcycle" aria-hidden="true" />
               <span>También se <b>cancela el delivery en Picker</b>, así que el motorizado deja de
                 buscarse y no llega al local. Si Picker no acepta, te avisamos acá mismo para que
                 lo canceles desde su panel.</span>
             </p>
 
             <p v-if="cardCharged" class="cancel-modal__warning">
-              <i class="fa-solid fa-credit-card" />
+              <i class="fa-solid fa-credit-card" aria-hidden="true" />
               <span>Este pedido está <b>pagado con tarjeta</b>. Cancelar <b>no anula el cobro</b>: para
                 devolver el dinero entra al detalle de la orden y, en la tarjeta «Pago», usa <b>Devolver</b>.</span>
             </p>
@@ -69,12 +69,12 @@ function confirmHeld() {
 
           <div class="cancel-modal__actions">
             <HoldToConfirmButton v-slot="{ holding }" :disabled="!canConfirm" :duration="2000" @confirm="confirmHeld">
-              <i class="fa-solid fa-hand-point-down" />
+              <i class="fa-solid fa-hand-point-down" aria-hidden="true" />
               {{ !canConfirm ? 'Escribe el motivo para poder cancelar' : holding ? 'Sigue presionando…' : 'Mantén presionado 2 s para cancelar' }}
             </HoldToConfirmButton>
 
             <button type="button" class="cancel-modal__keep" @click="emit('close')">
-              <i class="fa-solid fa-arrow-left" /> Conservar la orden
+              <i class="fa-solid fa-arrow-left" aria-hidden="true" /> Conservar la orden
             </button>
           </div>
         </div>
