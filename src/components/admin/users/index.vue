@@ -45,14 +45,14 @@ onMounted(load)
       <main class="cui-page">
         <PageHead eyebrow="Equipo y permisos" title="Usuarios" description="Quién entra al panel y a qué locales tiene acceso." :facts="facts">
           <template #actions>
-            <button type="button" class="cui-btn cui-btn--primary" @click="create"><i class="fa-solid fa-user-plus" /> Nuevo usuario</button>
+            <button type="button" class="cui-btn cui-btn--primary" @click="create"><i class="fa-solid fa-user-plus" aria-hidden="true" /> Nuevo usuario</button>
           </template>
         </PageHead>
         <div class="filters">
           <label class="cui-search filters__search">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true" />
             <input v-model="search" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar usuario" autocomplete="off" />
-            <button v-if="search" type="button" aria-label="Borrar búsqueda" @click="search = ''"><i class="fa-solid fa-xmark" /></button>
+            <button v-if="search" type="button" aria-label="Borrar búsqueda" @click="search = ''"><i class="fa-solid fa-xmark" aria-hidden="true" /></button>
           </label>
           <div class="cui-segments filters__audience" role="radiogroup" aria-label="Tipo de usuario">
             <button type="button" role="radio" :aria-checked="audience === 'team'" :class="{ 'is-active': audience === 'team' }" @click="audience = 'team'">Equipo</button>
