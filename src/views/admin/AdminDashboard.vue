@@ -6,10 +6,12 @@ import DashboardKpis from '@/components/admin/dashboard/DashboardKpis.vue'
 import DashboardRecentOrders from '@/components/admin/dashboard/DashboardRecentOrders.vue'
 import DashboardStatusCard from '@/components/admin/dashboard/DashboardStatusCard.vue'
 import DashboardDeliveryCard from '@/components/admin/dashboard/DashboardDeliveryCard.vue'
+import DashboardExportButton from '@/components/admin/dashboard/DashboardExportButton.vue'
 import { useDashboard } from '@/components/admin/dashboard/useDashboard'
 
 const {
   loading, orders, products, categories, users, startDate, endDate, activePreset, rangeLabel, applyDateRange,
+  validOrders, scheduledPending,
   totalRevenue, averageTicket, deliveredOrders, cancelledOrders, inProgress, unpaidCards, whatsappShare,
   deliveryCharged, pickerDeliveryCost, deliveryDifference, haySaldoDelivery, pointsGranted,
   activeProducts, activeBranches, recentOrders, statusBreakdown,
@@ -32,6 +34,8 @@ const {
         @apply="applyDateRange"
       />
 
+      <DashboardExportButton :from="startDate" :to="endDate" :range-label="rangeLabel" />
+
       <div v-if="loading" class="dash-skeleton" aria-hidden="true">
         <span v-for="n in 4" :key="n" class="sk sk--kpi" />
         <span class="sk sk--chart" />
@@ -47,11 +51,12 @@ const {
           :whatsapp-share="whatsappShare"
           :in-progress="inProgress"
           :unpaid-cards="unpaidCards"
+          :scheduled-pending="scheduledPending"
         />
 
         <div class="dash__charts">
           <AdminHourlyChart :orders="orders" />
-          <AdminRevenueChart :orders="orders" />
+          <AdminRevenueChart :orders="validOrders" />
         </div>
 
         <div class="dash__bottom">
