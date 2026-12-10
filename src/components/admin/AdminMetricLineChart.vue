@@ -17,8 +17,10 @@ const title = computed(() => (isRevenue.value ? 'Ventas por hora' : 'Pedidos por
 const data = computed(() => {
   const buckets = Array.from({ length: 15 }, (_, index) => ({ hour: index + 7, value: 0 }))
   for (const order of props.orders) {
-    if (!order.createdAt || (isRevenue.value && order.status === 'cancelled')) continue
-    const hour = Number(new Intl.DateTimeFormat('en-US', { hour: '2-digit', hour12: false, timeZone: 'America/Guayaquil' }).format(new Date(order.createdAt)))
+    // La venta de un pedido programado cae a la hora para la que se programó, no a la hora en que se pidió.
+    const at = isRevenue.value ? order.scheduledFor || order.createdAt : order.createdAt
+    if (!at || (isRevenue.value && order.status === 'cancelled')) continue
+    const hour = Number(new Intl.DateTimeFormat('en-US', { hour: '2-digit', hour12: false, timeZone: 'America/Guayaquil' }).format(new Date(at)))
     const bucket = buckets.find((item) => item.hour === hour)
     if (bucket) bucket.value += isRevenue.value ? (order.total || 0) / 100 : 1
   }

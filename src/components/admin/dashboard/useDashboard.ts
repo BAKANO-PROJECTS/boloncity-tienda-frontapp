@@ -4,6 +4,7 @@ import ProductService, { type ProductDTO } from '@/services/ProductService'
 import CategoryService, { type CategoryDTO } from '@/services/CategoryService'
 import BranchService, { type BranchDTO } from '@/services/BranchService'
 import UserService, { type UserDTO } from '@/services/UserService'
+import SalesReportService, { type SalesSummary } from '@/services/SalesReportService'
 
 /** Centavos → "$1.234,56" (formato de Ecuador). */
 export const money = (cents: number) => `$${(cents / 100).toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -23,10 +24,27 @@ export function useDashboard() {
   const startDate = ref(today)
   const endDate = ref(today)
   const activePreset = ref('today')
+  /** Totales de venta del servidor: sin el tope de 200 pedidos y con la regla de las programadas. */
+  const summary = ref<SalesSummary | null>(null)
 
-  const validOrders = computed(() => orders.value.filter((o) => o.status !== 'cancelled'))
-  const totalRevenue = computed(() => validOrders.value.reduce((sum, o) => sum + (o.total || 0), 0))
-  const averageTicket = computed(() => (validOrders.value.length ? totalRevenue.value / validOrders.value.length : 0))
+  const rangeStart = () => new Date(`${startDate.value}T00:00:00-05:00`).getTime()
+  const rangeEnd = () => new Date(`${endDate.value}T00:00:00-05:00`).getTime() + 86_400_000
+  /**
+   * Ventas: sin cancelados, y un pedido PROGRAMADO solo cuando ya se entregó (el cajero lo facturó)
+   * y en el día para el que se programó. Misma regla que el Excel del servidor.
+   */
+  const validOrders = computed(() => orders.value.filter((o) => {
+    if (o.status === 'cancelled') return false
+    if (!o.scheduledFor) return true
+    const at = new Date(o.scheduledFor).getTime()
+    return o.status === 'delivered' && at >= rangeStart() && at < rangeEnd()
+  }))
+  const localRevenue = computed(() => validOrders.value.reduce((sum, o) => sum + (o.total || 0), 0))
+  const totalRevenue = computed(() => summary.value?.totals.total ?? localRevenue.value)
+  const averageTicket = computed(() =>
+    summary.value ? summary.value.totals.averageTicket : validOrders.value.length ? localRevenue.value / validOrders.value.length : 0,
+  )
+  const scheduledPending = computed(() => summary.value?.scheduledPending ?? 0)
   const deliveredOrders = computed(() => orders.value.filter((o) => o.status === 'delivered').length)
   const cancelledOrders = computed(() => orders.value.filter((o) => o.status === 'cancelled').length)
   /** Lo que el equipo todavía tiene que mover: sin entregar ni cancelar. */
@@ -73,11 +91,13 @@ export function useDashboard() {
 
   async function load() {
     loading.value = true
+    const [ordersRes, summaryRes] = await Promise.allSettled([
+      OrderService.getAll({ from: startDate.value, to: endDate.value, limit: 200 }),
+      SalesReportService.getSummary(startDate.value, endDate.value),
+    ])
     try {
-      const ordersResponse = await OrderService.getAll({ from: startDate.value, to: endDate.value, limit: 200 })
-      orders.value = ordersResponse.data
-    } catch {
-      orders.value = []
+      orders.value = ordersRes.status === 'fulfilled' ? ordersRes.value.data : []
+      summary.value = summaryRes.status === 'fulfilled' ? summaryRes.value.data : null
     } finally {
       loading.value = false
     }
@@ -109,6 +129,7 @@ export function useDashboard() {
 
   return {
     loading, orders, products, categories, users, startDate, endDate, activePreset, rangeLabel, applyDateRange,
+    validOrders, scheduledPending,
     totalRevenue, averageTicket, deliveredOrders, cancelledOrders, inProgress, unpaidCards, whatsappShare,
     deliveryCharged, pickerDeliveryCost, deliveryDifference, haySaldoDelivery, pointsGranted,
     activeProducts, activeBranches, recentOrders, statusBreakdown,
