@@ -12,6 +12,8 @@ defineProps<{
   whatsappShare: number
   inProgress: number
   unpaidCards: number
+  /** Programadas del rango que aún no se entregan: no suman a Ventas. */
+  scheduledPending: number
 }>()
 
 const router = useRouter()
@@ -22,7 +24,7 @@ const router = useRouter()
     <article class="kpi kpi--hero">
       <span class="kpi__label"><i class="fa-solid fa-sack-dollar" aria-hidden="true" /> Ventas</span>
       <strong class="kpi__value">{{ money(totalRevenue) }}</strong>
-      <span class="kpi__hint">Sin contar cancelados</span>
+      <span class="kpi__hint">Sin cancelados<template v-if="scheduledPending"> · {{ scheduledPending }} programada{{ scheduledPending === 1 ? '' : 's' }} sin facturar aparte</template></span>
     </article>
     <article class="kpi cui-panel">
       <span class="kpi__label"><i class="fa-solid fa-receipt" aria-hidden="true" /> Pedidos</span>
