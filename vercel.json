@@ -1,4 +1,12 @@
 {
+  "headers": [
+    {
+      "source": "/:icon(favicon\\.svg|favicon\\.ico|favicon-16x16\\.png|favicon-32x32\\.png|favicon-96x96\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
