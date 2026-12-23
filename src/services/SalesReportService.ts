@@ -6,12 +6,24 @@ export interface SalesSummary {
   totals: { count: number; total: number; subtotal: number; tax: number; delivery: number; discount: number; averageTicket: number }
   /** Programadas del rango que aún no se entregan: no suman como venta. */
   scheduledPending: number
+  dashboard: {
+    orderCount: number
+    statusCounts: Record<string, number>
+    ordersByHour: number[]
+    /** Centavos por cada una de las 24 horas de Ecuador. */
+    revenueByHour: number[]
+    whatsappCount: number
+    pointsGranted: number
+    unpaidCards: number
+    pickerCost: number
+    chargedWithPicker: number
+  }
 }
 
 /** Reporte de ventas: las programadas solo cuentan cuando ya se entregaron (facturadas). */
 class SalesReportService extends APIBase {
   getSummary(from: string, to: string) {
-    return this.get<SalesSummary>(`orders/sales-report?from=${from}&to=${to}`)
+    return this.get<SalesSummary>(`orders/sales-report?from=${from}&to=${to}`, undefined, { timeout: 60000 })
   }
 
   /** Descarga el Excel del rango y lo guarda con el nombre que manda el servidor. */

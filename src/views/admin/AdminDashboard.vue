@@ -10,10 +10,8 @@ import DashboardExportButton from '@/components/admin/dashboard/DashboardExportB
 import { useDashboard } from '@/components/admin/dashboard/useDashboard'
 
 const {
-  loading, orders, products, categories, users, startDate, endDate, activePreset, rangeLabel, applyDateRange,
-  validOrders, scheduledPending,
-  totalRevenue, averageTicket, deliveredOrders, cancelledOrders, inProgress, unpaidCards, whatsappShare,
-  deliveryCharged, pickerDeliveryCost, deliveryDifference, haySaldoDelivery, pointsGranted,
+  loading, products, categories, users, startDate, endDate, applied, activePreset, rangeLabel, editDate, applyDateRange,
+  summary, reportError, recentError, retry, inProgress, whatsappShare,
   activeProducts, activeBranches, recentOrders, statusBreakdown,
 } = useDashboard()
 </script>
@@ -26,50 +24,63 @@ const {
       <PageHead :eyebrow="`Resumen · ${rangeLabel}`" title="Cómo va el negocio" description="Ventas y pedidos del período elegido. Cambia las fechas para comparar." />
 
       <AdminDateRangeFilter
-        v-model:start-date="startDate"
-        v-model:end-date="endDate"
+        :start-date="startDate"
+        :end-date="endDate"
+        @update:start-date="editDate('from', $event)"
+        @update:end-date="editDate('to', $event)"
         :loading="loading"
         :active-preset="activePreset"
         @preset="activePreset = $event"
         @apply="applyDateRange"
       />
 
-      <DashboardExportButton :from="startDate" :to="endDate" :range-label="rangeLabel" />
+      <DashboardExportButton :from="applied.from" :to="applied.to" :range-label="rangeLabel" />
 
       <div v-if="loading" class="dash-skeleton" aria-hidden="true">
         <span v-for="n in 4" :key="n" class="sk sk--kpi" />
         <span class="sk sk--chart" />
       </div>
 
-      <template v-else>
+      <div v-else-if="reportError" class="cui-panel cui-empty" role="alert">
+        <p>{{ reportError }}</p>
+        <button type="button" class="cui-btn cui-btn--ghost" @click="retry">Reintentar</button>
+      </div>
+      <template v-else-if="summary">
         <DashboardKpis
-          :total-revenue="totalRevenue"
-          :orders-count="orders.length"
-          :delivered-orders="deliveredOrders"
-          :cancelled-orders="cancelledOrders"
-          :average-ticket="averageTicket"
+          :total-revenue="summary.totals.total"
+          :sales-count="summary.totals.count"
+          :orders-count="summary.dashboard.orderCount"
+          :delivered-orders="summary.dashboard.statusCounts.delivered || 0"
+          :cancelled-orders="summary.dashboard.statusCounts.cancelled || 0"
+          :average-ticket="summary.totals.averageTicket"
           :whatsapp-share="whatsappShare"
           :in-progress="inProgress"
-          :unpaid-cards="unpaidCards"
-          :scheduled-pending="scheduledPending"
+          :unpaid-cards="summary.dashboard.unpaidCards"
+          :scheduled-pending="summary.scheduledPending"
         />
 
+        <p class="dash__rule">
+          El ticket promedio se calcula sobre las ventas del período. Los pedidos incluyen cancelaciones.
+          Las ventas programadas cuentan al entregarse y se asignan a la fecha programada.
+        </p>
+
         <div class="dash__charts">
-          <AdminHourlyChart :orders="orders" />
-          <AdminRevenueChart :orders="validOrders" />
+          <AdminHourlyChart :buckets="summary.dashboard.ordersByHour" />
+          <AdminRevenueChart :buckets="summary.dashboard.revenueByHour" />
         </div>
 
         <div class="dash__bottom">
-          <DashboardRecentOrders :orders="recentOrders" />
+          <p v-if="recentError" role="alert">No se pudieron cargar los últimos pedidos.</p>
+          <DashboardRecentOrders v-else :orders="recentOrders" />
 
           <aside class="dash__side">
             <DashboardStatusCard :items="statusBreakdown" />
             <DashboardDeliveryCard
-              :charged="deliveryCharged"
-              :picker-cost="pickerDeliveryCost"
-              :difference="deliveryDifference"
-              :has-picker-costs="haySaldoDelivery"
-              :points="pointsGranted"
+              :charged="summary.totals.delivery"
+              :picker-cost="summary.dashboard.pickerCost"
+              :difference="summary.dashboard.chargedWithPicker - summary.dashboard.pickerCost"
+              :has-picker-costs="summary.dashboard.pickerCost > 0"
+              :points="summary.dashboard.pointsGranted"
             />
           </aside>
         </div>
@@ -91,7 +102,7 @@ const {
 
 .dash__charts > * { flex: 1 1 0; min-width: 0; }
 
-.dash__catalog {
+.dash__rule, .dash__catalog {
   align-items: center;
   color: var(--admin-muted);
   display: flex;
@@ -103,6 +114,7 @@ const {
 
   i { color: var(--admin-subtle); }
 }
+.dash__rule { line-height: 1.5; }
 
 // Carga: la forma de los 4 números y un gráfico, con los colores del tema.
 .dash-skeleton { display: flex; flex-wrap: wrap; gap: 0.75rem; }

@@ -5,6 +5,7 @@ import { money } from './useDashboard'
 /** Lo que importa, en 4 números: ventas, pedidos, ticket promedio y lo que está en curso. */
 defineProps<{
   totalRevenue: number
+  salesCount: number
   ordersCount: number
   deliveredOrders: number
   cancelledOrders: number
@@ -24,7 +25,7 @@ const router = useRouter()
     <article class="kpi kpi--hero">
       <span class="kpi__label"><i class="fa-solid fa-sack-dollar" aria-hidden="true" /> Ventas</span>
       <strong class="kpi__value">{{ money(totalRevenue) }}</strong>
-      <span class="kpi__hint">Sin cancelados<template v-if="scheduledPending"> · {{ scheduledPending }} programada{{ scheduledPending === 1 ? '' : 's' }} sin facturar aparte</template></span>
+      <span class="kpi__hint">{{ salesCount }} {{ salesCount === 1 ? 'venta' : 'ventas' }} · Sin cancelados<template v-if="scheduledPending"> · {{ scheduledPending }} programada{{ scheduledPending === 1 ? '' : 's' }} sin facturar aparte</template></span>
     </article>
     <article class="kpi cui-panel">
       <span class="kpi__label"><i class="fa-solid fa-receipt" aria-hidden="true" /> Pedidos</span>

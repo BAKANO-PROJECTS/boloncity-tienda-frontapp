@@ -15,7 +15,8 @@ const STATUS_ORDER = ['pending', 'paid', 'preparing', 'awaiting_pickup', 'ready'
 /** Datos y cifras del resumen del negocio: carga por rango de fechas y todos los cálculos. */
 export function useDashboard() {
   const loading = ref(true)
-  const orders = ref<OrderDTO[]>([])
+  const recentOrders = ref<OrderDTO[]>([])
+  const recentError = ref(false)
   const products = ref<ProductDTO[]>([])
   const categories = ref<CategoryDTO[]>([])
   const branches = ref<BranchDTO[]>([])
@@ -24,83 +25,59 @@ export function useDashboard() {
   const startDate = ref(today)
   const endDate = ref(today)
   const activePreset = ref('today')
-  /** Totales de venta del servidor: sin el tope de 200 pedidos y con la regla de las programadas. */
+  // Mientras se editan las fechas, cabecera y Excel indican el rango de las cifras visibles.
+  const applied = ref({ from: today, to: today })
   const summary = ref<SalesSummary | null>(null)
-
-  const rangeStart = () => new Date(`${startDate.value}T00:00:00-05:00`).getTime()
-  const rangeEnd = () => new Date(`${endDate.value}T00:00:00-05:00`).getTime() + 86_400_000
-  /**
-   * Ventas: sin cancelados, y un pedido PROGRAMADO solo cuando ya se entregó (el cajero lo facturó)
-   * y en el día para el que se programó. Misma regla que el Excel del servidor.
-   */
-  const validOrders = computed(() => orders.value.filter((o) => {
-    if (o.status === 'cancelled') return false
-    if (!o.scheduledFor) return true
-    const at = new Date(o.scheduledFor).getTime()
-    return o.status === 'delivered' && at >= rangeStart() && at < rangeEnd()
-  }))
-  const localRevenue = computed(() => validOrders.value.reduce((sum, o) => sum + (o.total || 0), 0))
-  const totalRevenue = computed(() => summary.value?.totals.total ?? localRevenue.value)
-  const averageTicket = computed(() =>
-    summary.value ? summary.value.totals.averageTicket : validOrders.value.length ? localRevenue.value / validOrders.value.length : 0,
-  )
-  const scheduledPending = computed(() => summary.value?.scheduledPending ?? 0)
-  const deliveredOrders = computed(() => orders.value.filter((o) => o.status === 'delivered').length)
-  const cancelledOrders = computed(() => orders.value.filter((o) => o.status === 'cancelled').length)
-  /** Lo que el equipo todavía tiene que mover: sin entregar ni cancelar. */
-  const inProgress = computed(() => orders.value.filter((o) => ['paid', 'preparing', 'awaiting_pickup', 'ready'].includes(o.status)).length)
-  const unpaidCards = computed(() => orders.value.filter((o) => o.status === 'pending' && o.paymentMethod === 'card').length)
-  const whatsappShare = computed(() => {
-    const total = orders.value.length
-    if (!total) return 0
-    return Math.round((orders.value.filter((o) => o.source === 'whatsapp').length / total) * 100)
+  const reportError = ref('')
+  let request = 0
+  let dateTimer: number | undefined
+  const statusBreakdown = computed(() => {
+    const metrics = summary.value?.dashboard
+    if (!metrics?.orderCount) return []
+    return STATUS_ORDER.map((status) => {
+      const count = metrics.statusCounts[status] || 0
+      return { status, count, percent: (count / metrics.orderCount) * 100 }
+    }).filter((item) => item.count > 0)
   })
-
-  const deliveryCharged = computed(() => validOrders.value.reduce((sum, o) => sum + (o.deliveryCost || 0), 0))
-  // Solo los pedidos en los que Picker nos dijo cuánto nos cobra. El resto no entra ni arriba ni
-  // abajo: mezclarlos daba una "diferencia" igual al total cobrado, como si el motorizado fuera gratis.
-  const ordersConCostoPicker = computed(() => validOrders.value.filter((o) => (o.picker?.deliveryFee || 0) > 0))
-  const pickerDeliveryCost = computed(() => ordersConCostoPicker.value.reduce((sum, o) => sum + Math.round((o.picker?.deliveryFee || 0) * 100), 0))
-  const deliveryChargedConPicker = computed(() => ordersConCostoPicker.value.reduce((sum, o) => sum + (o.deliveryCost || 0), 0))
-  const deliveryDifference = computed(() => deliveryChargedConPicker.value - pickerDeliveryCost.value)
-  const haySaldoDelivery = computed(() => ordersConCostoPicker.value.length > 0)
-  const pointsGranted = computed(() => orders.value.reduce((sum, o) => sum + (o.pointsEarned || 0), 0))
-
+  const inProgress = computed(() => ['paid', 'preparing', 'awaiting_pickup', 'ready']
+    .reduce((sum, status) => sum + (summary.value?.dashboard.statusCounts[status] || 0), 0))
+  const whatsappShare = computed(() => {
+    const metrics = summary.value?.dashboard
+    return metrics?.orderCount ? Math.round(metrics.whatsappCount / metrics.orderCount * 100) : 0
+  })
   const activeProducts = computed(() => products.value.filter((p) => p.isAvailable).length)
   const activeBranches = computed(() => branches.value.filter((b) => b.isActive).length)
 
-  const recentOrders = computed(() =>
-    [...orders.value]
-      .sort((a, b) => new Date(b.createdAt || '').getTime() - new Date(a.createdAt || '').getTime())
-      .slice(0, 8),
-  )
-
-  const statusBreakdown = computed(() => {
-    const total = orders.value.length || 1
-    return STATUS_ORDER.map((status) => {
-      const count = orders.value.filter((o) => o.status === status).length
-      return { status, count, percent: (count / total) * 100 }
-    }).filter((item) => item.count > 0)
-  })
-
   const rangeLabel = computed(() => {
     const fmt = (value: string) => new Date(`${value}T12:00:00-05:00`).toLocaleDateString('es-EC', { day: 'numeric', month: 'short', timeZone: 'America/Guayaquil' })
-    if (startDate.value === endDate.value) return startDate.value === today ? 'Hoy' : fmt(startDate.value)
-    return `${fmt(startDate.value)} – ${fmt(endDate.value)}`
+    const { from, to } = applied.value
+    if (from === to) return from === today ? 'Hoy' : fmt(from)
+    return `${fmt(from)} – ${fmt(to)}`
   })
 
   async function load() {
+    const id = ++request
+    const { from, to } = applied.value
     loading.value = true
+    reportError.value = ''
+    summary.value = null
+    // La lista solo alimenta «Últimos pedidos». Nunca sumar una página como si fuera el mes.
     const [ordersRes, summaryRes] = await Promise.allSettled([
-      OrderService.getAll({ from: startDate.value, to: endDate.value, limit: 200 }),
-      SalesReportService.getSummary(startDate.value, endDate.value),
+      OrderService.getAll({ from, to, limit: 8 }),
+      SalesReportService.getSummary(from, to),
     ])
-    try {
-      orders.value = ordersRes.status === 'fulfilled' ? ordersRes.value.data : []
-      summary.value = summaryRes.status === 'fulfilled' ? summaryRes.value.data : null
-    } finally {
-      loading.value = false
+    if (id !== request) return
+    recentError.value = ordersRes.status === 'rejected'
+    recentOrders.value = ordersRes.status === 'fulfilled' ? ordersRes.value.data : []
+    const data = summaryRes.status === 'fulfilled' ? summaryRes.value.data : null
+    if (data?.dashboard && data.from === from && data.to === to) {
+      summary.value = data
+    } else {
+      reportError.value = summaryRes.status === 'rejected' && summaryRes.reason?.status === 400
+        ? summaryRes.reason.message
+        : 'No se pudo cargar el reporte completo. Vuelve a intentarlo.'
     }
+    loading.value = false
 
     const results = await Promise.allSettled([
       ProductService.getAll(),
@@ -108,6 +85,7 @@ export function useDashboard() {
       BranchService.getAll(),
       UserService.getAll(),
     ])
+    if (id !== request) return
     const [productsRes, categoriesRes, branchesRes, usersRes] = results
     if (productsRes.status === 'fulfilled') products.value = productsRes.value.data
     if (categoriesRes.status === 'fulfilled') categories.value = categoriesRes.value.data
@@ -120,18 +98,34 @@ export function useDashboard() {
     window.addEventListener('admin:branch-change', load)
   })
 
-  onUnmounted(() => window.removeEventListener('admin:branch-change', load))
+  onUnmounted(() => {
+    window.clearTimeout(dateTimer)
+    request++
+    window.removeEventListener('admin:branch-change', load)
+  })
 
-  function applyDateRange() {
-    if (startDate.value > endDate.value) [startDate.value, endDate.value] = [endDate.value, startDate.value]
+  function editDate(field: 'from' | 'to', value: string) {
+    if (field === 'from') startDate.value = value
+    else endDate.value = value
+    activePreset.value = ''
+    window.clearTimeout(dateTimer)
+    // Al editar ambos campos no mover el valor de un selector al otro.
+    dateTimer = window.setTimeout(() => applyDateRange(false), 350)
+  }
+
+  function applyDateRange(normalizeInputs = true) {
+    window.clearTimeout(dateTimer)
+    let from = startDate.value
+    let to = endDate.value
+    if (from > to) [from, to] = [to, from]
+    if (normalizeInputs) [startDate.value, endDate.value] = [from, to]
+    applied.value = { from, to }
     void load()
   }
 
   return {
-    loading, orders, products, categories, users, startDate, endDate, activePreset, rangeLabel, applyDateRange,
-    validOrders, scheduledPending,
-    totalRevenue, averageTicket, deliveredOrders, cancelledOrders, inProgress, unpaidCards, whatsappShare,
-    deliveryCharged, pickerDeliveryCost, deliveryDifference, haySaldoDelivery, pointsGranted,
+    loading, products, categories, users, startDate, endDate, applied, activePreset, rangeLabel, editDate, applyDateRange,
+    summary, reportError, recentError, retry: load, inProgress, whatsappShare,
     activeProducts, activeBranches, recentOrders, statusBreakdown,
   }
 }
