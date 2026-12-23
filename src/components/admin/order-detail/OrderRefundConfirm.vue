@@ -10,7 +10,7 @@ import { useToast } from '@/composables/useToast'
 const props = defineProps<{ order: OrderDTO }>()
 const emit = defineEmits<{ (e: 'refunded', order: OrderDTO): void; (e: 'close'): void }>()
 
-const { success, error } = useToast()
+const { success, error, warning } = useToast()
 const reason = ref('')
 const submitting = ref(false)
 
@@ -29,7 +29,8 @@ async function submit() {
     submitting.value = true
     const response = await OrderService.refund(props.order._id, reason.value.trim())
     emit('refunded', response.data.order)
-    success('PayPhone aprobó el reverso. El pedido quedó cancelado.')
+    if (response.data.pickerCancelWarning) warning('PayPhone aprobó el reverso. ' + response.data.pickerCancelWarning)
+    else success('PayPhone aprobó el reverso. El pedido quedó cancelado.')
     cancel()
   } catch (requestError: any) {
     error(requestError?.message || 'PayPhone rechazó el reverso.')

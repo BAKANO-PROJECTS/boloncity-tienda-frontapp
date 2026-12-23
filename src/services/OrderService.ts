@@ -158,7 +158,7 @@ class OrderService extends APIBase {
 
   /** Reverso en PayPhone: siempre por el total, la API no admite montos parciales. */
   refund(id: string, reason: string) {
-    return this.post<{ message: string; order: OrderDTO }>(`orders/${id}/refund`, { reason })
+    return this.post<{ message: string; order: OrderDTO; pickerCancelWarning?: string }>(`orders/${id}/refund`, { reason })
   }
 
   addNote(id: string, note: string) {
